@@ -1,7 +1,7 @@
 # OSRI work log
 
 Created: 2026-12-21 21:53 IST
-Last updated: 2026-12-23 11:30 IST
+Last updated: 2026-12-23 11:37 IST
 
 Newest entry at the bottom.
 
@@ -44,3 +44,5 @@ Newest entry at the bottom.
 - 11:18 IST A18 done: tools/check.sh runs fmt, clippy, test; passes; fails on bad formatting
 - 11:27 IST pushed main to https://github.com/TAE-L/OSRI (D-008)
 - 11:30 IST A17 done: sccache 0.22.0: rebuild after clean 15 s vs 124 s cold, 128/128 hits
+- 11:37 IST A04 done: laptop pasted by user: i3-1115G4 2 cores 4 threads, Intel UHD only, 13756067840 bytes free on C:. RAM value missing from paste; 8 GB is the user's earlier statement
+- 11:37 IST A01 blocked: problem statement received (analysis A-011); list of 3-5 likely users still needed

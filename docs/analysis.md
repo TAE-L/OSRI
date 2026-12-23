@@ -1,7 +1,7 @@
 # OSRI analysis
 
 Created: 2026-12-21 21:53 IST
-Last updated: 2026-12-23 11:30 IST
+Last updated: 2026-12-23 11:37 IST
 
 Append new entries at the bottom with date and time. Do not rewrite old ones; add a new entry that says it replaces them.
 Web facts below were looked up on 2026-12-21. Recheck them when you reach the stage that depends on them.
@@ -88,3 +88,20 @@ The agent builds in a cloud Linux container. It is **not** the user's laptop and
 - It is switched on by `tools/check.sh` when present, and by `export RUSTC_WRAPPER=sccache`. It is deliberately not in `.cargo/config.toml`, so builds work without it.
 - Debug build of the `model` crate with Burn: 124 s cold, 15 s after `cargo clean` with a warm cache (128 of 128 cache hits). It does not cache the project's own incremental crates.
 - Release build of the same with fat LTO: 252 s, largest process 1450 MB. The `model` crate does not use Burn code yet, so LTO cost will rise once it does. Re-measure at stage B14 and on the laptop.
+
+## A-011 · 2026-12-23 11:37 IST · The user's answers: purpose (A01, part) and laptop facts (A04)
+**Purpose, in the user's words:** "OSRI gives a platform for anybody to test, research and make AI or use AI no matter their system constraints or knowledge. It will teach in depth how things work and why things break. May also be used to make models."
+Still missing for A01: the list of 3-5 likely users to interview.
+
+**What this adds to the plan:** the plan has no teaching layer. "Teach how things work and why things break" suggests a plain-language explanation for every setting and every warning (loss spike, invalid numbers, dead neurons, unused experts). Proposed as D-009; not applied.
+
+**Laptop (pasted by the user, 2026-12-23):**
+- CPU: Intel Core i3-1115G4, 2 cores, 4 logical processors.
+- Graphics: Intel UHD only, no NVIDIA GPU. All GPU work stays on Kaggle.
+- Free space on C: 13,756,067,840 bytes (about 12.8 GiB).
+- RAM: the number was missing from the paste. 8 GB is the user's earlier statement and is still unverified.
+
+**Consequences:**
+- Disk is a hard limit. In the container the Burn debug build folder is 1.2 GB and the Cargo download cache 0.8 GB. A release build and the Rust and C++ tools add several GB more. Keep `target/` small (`cargo clean` after experiments) or point `CARGO_TARGET_DIR` at another drive.
+- The laptop has 2 cores like the container, so container build times are a fair guide for it, though the i3 may be slower.
+- "No matter their system constraints" matches this laptop: CPU-only and low-disk use must keep working, not only the Kaggle GPU path.

@@ -1,7 +1,7 @@
 # OSRI project records (folder: docs/)
 
 Created: 2026-12-21 21:53 IST
-Last updated: 2026-12-23 11:07 IST
+Last updated: 2026-12-23 11:37 IST
 
 | File | What it holds | Created |
 | --- | --- | --- |
@@ -12,6 +12,7 @@ Last updated: 2026-12-23 11:07 IST
 | analysis.md | Findings, risks, plan problems | 2026-12-21 21:53 IST |
 | decisions.md | Decisions and plan changes | 2026-12-21 21:53 IST |
 | worklog.md | What was done, and when | 2026-12-21 21:53 IST |
+| setup_windows.md | How to run the code on the Windows laptop | 2026-12-23 11:37 IST |
 | README.md | This index | 2026-12-21 21:53 IST |
 
 Times are India Standard Time.

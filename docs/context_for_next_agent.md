@@ -1,7 +1,7 @@
 # Context for the next agent
 
 Created: 2026-12-21 21:53 IST
-Last updated: 2026-12-23 11:30 IST
+Last updated: 2026-12-23 11:37 IST
 
 Read this first, then stages.md, decisions.md and the latest worklog.md entries. All records are in the `docs/` folder. Give the user records as one zip, not many files (D-004).
 
@@ -22,7 +22,7 @@ OSRI (Openweight System for Research and Innovation): one app to pick data, set 
 - Stage: group A finished except A01 and A04 (waiting on the user). 16 of 321 done.
 - Code: empty workspace with crates data, model, train, record, server and cli; Burn =0.22.1 pinned; `tools/check.sh` passes.
 - **Next action: B01** (group B, tiny trainer). A01 and A04 stay open until the user answers (see below).
-- Waiting on the user: nothing. D-002 and D-003 were accepted and applied on 2026-12-23 11:04 IST.
+- Waiting on the user: the list of likely users (A01) and D-009. D-002 and D-003 were accepted and applied on 2026-12-23 11:04 IST.
 
 ## Where the code lives
 
@@ -30,14 +30,14 @@ GitHub: https://github.com/TAE-L/OSRI (remote `origin`, branch `main`). First pu
 
 ## Needs the user (open items)
 
-- **A01:** the user must state the one problem OSRI solves better than existing tools, and name 3-5 likely users to interview. The agent must not invent this.
-- **A04:** laptop facts. Ask the user to run this in PowerShell on the laptop and paste the output:
-  `Get-CimInstance Win32_Processor | Select Name,NumberOfCores,NumberOfLogicalProcessors; Get-CimInstance Win32_ComputerSystem | Select TotalPhysicalMemory; Get-CimInstance Win32_VideoController | Select Name,AdapterRAM; (Get-PSDrive C).Free`
+- **A01 (partly answered):** the problem statement is in analysis A-011. The user still has to give 3-5 likely users to interview.
+- **RAM on the laptop:** the number was missing from the user's paste. Ask once more if it matters (`(Get-CimInstance Win32_ComputerSystem).TotalPhysicalMemory`).
+- **D-009 (teaching layer):** waiting on the user.
 - **A15 (laptop half), B14, and every stage that says Kaggle or GPU:** the user runs these. See analysis A-009.
 
 ## Facts to remember
 
-- Laptop: i3 11th gen, 8 GB RAM, Windows (confirm at A04).
+- Laptop (A04 done): i3-1115G4, 2 cores / 4 threads, Intel UHD only, about 12.8 GiB free on C:, Windows, 8 GB RAM (unverified). Disk space is tight, see analysis A-011.
 - Burn has no automatic mixed precision as far as checked (analysis A-002).
 - burn-tch is deprecated; benchmark tch-rs directly.
 - Use the Device API of Burn 0.22; do not copy older examples.
@@ -63,3 +63,6 @@ Applied D-002 and D-003 as accepted by the user. plan.md, stages.md, decisions.m
 
 ### H-004 · 2026-12-23 11:30 IST
 Built group A: stages A02, A03, A05 to A18 are done (A17 last). A01 and A04 wait on the user. Code is pushed to GitHub (D-008). Container facts in analysis A-009, build times in A-010. Next: B01.
+
+### H-005 · 2026-12-23 11:37 IST
+User supplied the purpose statement (A01, partly) and laptop facts (A04 done). New decision D-009 proposed (teaching layer). Added docs/setup_windows.md for running the code on the laptop. Next: B01.

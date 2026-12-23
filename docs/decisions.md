@@ -1,7 +1,7 @@
 # OSRI decisions and plan changes
 
 Created: 2026-12-21 21:53 IST
-Last updated: 2026-12-23 11:27 IST
+Last updated: 2026-12-23 11:37 IST
 
 Status: `proposed` (waiting for the user), `accepted`, `rejected`.
 
@@ -21,3 +21,4 @@ Status: `proposed` (waiting for the user), `accepted`, `rejected`.
 | D-006 | 2026-12-23 11:07 IST | Add `tools/stage.py` to update stage status, the Done count and the worklog with one command. It is not a plan stage | Hand-editing 321 rows invites mistakes | accepted | stages.md, worklog.md, context_for_next_agent.md |
 | D-007 | 2026-12-23 11:08 IST | Change the pass test of A07 from `cargo build` to `cargo metadata --no-deps` | Tested: cargo build fails on a workspace with no members, by design | accepted (agent, small fix) | stages.md |
 | D-008 | 2026-12-23 11:27 IST | The code and docs live on GitHub at https://github.com/TAE-L/OSRI (remote `origin`, branch `main`). The agent pushes when needed, at least after each finished group | User's instruction ("push it to this repo when u need") | accepted | context_for_next_agent.md |
+| D-009 | 2026-12-23 11:37 IST | Add a teaching layer: plain-language explanation for every setting and every warning, shown in the app, with its own stages | User's purpose statement: teach in depth how things work and why they break (analysis A-011) | proposed (waiting for the user) | plan.md, stages.md |

@@ -1,9 +1,9 @@
 # OSRI stages
 
 Created: 2026-12-21 21:53 IST
-Last updated: 2026-12-23 11:30 IST
+Last updated: 2026-12-23 11:37 IST
 Source: plan.md (revised 2026-12-23 11:04 IST by D-002 and D-003; the original draft is plan_original.md). Plan stage numbers in group headings follow the revised plan: resume is now plan stage 3, so data is 4, baseline 5, dashboard 6, compare 7.
-Total: 321 stages in 33 groups. Done: 16.
+Total: 321 stages in 33 groups. Done: 17.
 
 ## Rules
 
@@ -34,10 +34,10 @@ Needs: nothing
 
 | ID | Do | Passes when | Status |
 | --- | --- | --- | --- |
-| A01 | Write the one problem OSRI solves better than existing tools, and list 3-5 likely users to interview | A note in analysis.md with a timestamp | blocked 2026-12-23 11:08 IST (needs the user's answer, see context_for_next_agent.md) |
+| A01 | Write the one problem OSRI solves better than existing tools, and list 3-5 likely users to interview | A note in analysis.md with a timestamp | blocked 2026-12-23 11:37 IST (problem statement received (analysis A-011); list of 3-5 likely users still needed) |
 | A02 | Install Git | `git --version` prints a version | done 2026-12-23 11:08 IST (git 2.43.0 already installed) |
 | A03 | Install Rust with rustup (1.95 or newer) | `rustc --version` shows 1.95+ | done 2026-12-23 11:08 IST (rustc 1.97.0 and cargo 1.97.0 (needs 1.95 or newer)) |
-| A04 | Record laptop facts: CPU, RAM, free disk, GPU | Written in context_for_next_agent.md | blocked 2026-12-23 11:08 IST (container facts in analysis A-009; laptop output needed from the user) |
+| A04 | Record laptop facts: CPU, RAM, free disk, GPU | Written in context_for_next_agent.md | done 2026-12-23 11:37 IST (laptop pasted by user: i3-1115G4 2 cores 4 threads, Intel UHD only, 13756067840 bytes free on C:. RAM value missing from paste; 8 GB is the user's earlier statement) |
 | A05 | Create the Git repository and .gitignore (target, corpora, runs) | First commit exists | done 2026-12-23 11:08 IST (commit 65f143c) |
 | A06 | Add the handover .md files to the repository | All files committed | done 2026-12-23 11:08 IST (docs/ added to the repository) |
 | A07 | Create an empty Cargo workspace | `cargo metadata --no-deps` succeeds (cargo build refuses a workspace with no members, see D-007) | done 2026-12-23 11:08 IST (empty workspace; cargo metadata passes) |
