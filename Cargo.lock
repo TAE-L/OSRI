@@ -11,5 +11,9 @@ name = "model"
 version = "0.1.0"
 
 [[package]]
+name = "record"
+version = "0.1.0"
+
+[[package]]
 name = "train"
 version = "0.1.0"
