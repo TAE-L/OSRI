@@ -3,7 +3,7 @@
 Created: 2026-12-21 21:53 IST
 Last updated: 2026-12-23 11:08 IST
 Source: plan.md (revised 2026-12-23 11:04 IST by D-002 and D-003; the original draft is plan_original.md). Plan stage numbers in group headings follow the revised plan: resume is now plan stage 3, so data is 4, baseline 5, dashboard 6, compare 7.
-Total: 321 stages in 33 groups. Done: 7.
+Total: 321 stages in 33 groups. Done: 8.
 
 ## Rules
 
@@ -43,7 +43,7 @@ Needs: nothing
 | A07 | Create an empty Cargo workspace | `cargo metadata --no-deps` succeeds (cargo build refuses a workspace with no members, see D-007) | done 2026-12-23 11:08 IST (empty workspace; cargo metadata passes) |
 | A08 | Add crate `data` | Workspace builds and `cargo test` runs | done 2026-12-23 11:08 IST (crate data builds; 1 test passes) |
 | A09 | Add crate `model` | Same | done 2026-12-23 11:08 IST (crate model builds; 1 test passes) |
-| A10 | Add crate `train` | Same | todo |
+| A10 | Add crate `train` | Same | done 2026-12-23 11:08 IST (crate train builds; 1 test passes) |
 | A11 | Add crate `record` | Same | todo |
 | A12 | Add crate `server` | Same | todo |
 | A13 | Add program `cli` that prints its version | `cargo run -p cli` prints it | todo |
