@@ -1,9 +1,9 @@
 # OSRI stages
 
 Created: 2026-12-21 21:53 IST
-Last updated: 2026-12-23 11:12 IST
+Last updated: 2026-12-23 11:18 IST
 Source: plan.md (revised 2026-12-23 11:04 IST by D-002 and D-003; the original draft is plan_original.md). Plan stage numbers in group headings follow the revised plan: resume is now plan stage 3, so data is 4, baseline 5, dashboard 6, compare 7.
-Total: 321 stages in 33 groups. Done: 14.
+Total: 321 stages in 33 groups. Done: 15.
 
 ## Rules
 
@@ -51,7 +51,7 @@ Needs: nothing
 | A15 | Add release profile: LTO, one codegen unit; set target-cpu=native | `cargo build --release` succeeds on 8 GB RAM | done 2026-12-23 11:09 IST (release profile lto=fat codegen-units=1; target-cpu=native in .cargo/config.toml; trivial workspace built in 4.6s, peak 171 MB in the container. Re-measure after Burn is added (A16) and on the laptop) |
 | A16 | Pin Burn 0.22.x and commit Cargo.lock | A fresh clone builds the same versions | done 2026-12-23 11:12 IST (burn =0.22.1 (features std autodiff flex); fresh clone has identical Cargo.lock and builds with --locked) |
 | A17 | Add sccache for development builds | A rebuild reports cache hits | todo |
-| A18 | Add formatting, lint and test script | One command runs all three and passes | todo |
+| A18 | Add formatting, lint and test script | One command runs all three and passes | done 2026-12-23 11:18 IST (tools/check.sh runs fmt, clippy, test; passes; fails on bad formatting) |
 
 ## B. Tiny trainer on the laptop (plan stage 1)
 
