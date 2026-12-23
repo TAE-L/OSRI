@@ -1,0 +1,58 @@
+# Context for the next agent
+
+Created: 2026-12-21 21:53 IST
+Last updated: 2026-12-23 11:08 IST
+
+Read this first, then stages.md, decisions.md and the latest worklog.md entries. All records are in the `docs/` folder. Give the user records as one zip, not many files (D-004).
+
+## Project
+
+OSRI (Openweight System for Research and Innovation): one app to pick data, set up a model, train, watch and compare runs. Research target: reach the same validation score with 10x less GPU compute than a fixed baseline, over 3 seeds. It is meant as a product, proven small first, then scaled. Stack: Rust, Burn 0.22, Kaggle for GPU work. Full detail: plan.md (the original draft is kept unchanged in plan_original.md).
+
+## The user's standing instructions (given 2026-12-21)
+
+- Stages as small as possible, every single step a stage, and able to work together.
+- Keep analysis.md and this file created, updated and maintained, with date and time on every entry.
+- When something in the plan changes, change all affected .md files.
+- Keep records as if the work will be handed to another agent.
+- "Make no mistakes": check facts and test before calling anything done.
+
+## Current state
+
+- Stage: none started. 0 of 321 done.
+- Code: none written yet.
+- **Next action: A01.** (A02 and A03 can be done the same day.)
+- Waiting on the user: nothing. D-002 and D-003 were accepted and applied on 2026-12-23 11:04 IST.
+
+## Needs the user (open items)
+
+- **A01:** the user must state the one problem OSRI solves better than existing tools, and name 3-5 likely users to interview. The agent must not invent this.
+- **A04:** laptop facts. Ask the user to run this in PowerShell on the laptop and paste the output:
+  `Get-CimInstance Win32_Processor | Select Name,NumberOfCores,NumberOfLogicalProcessors; Get-CimInstance Win32_ComputerSystem | Select TotalPhysicalMemory; Get-CimInstance Win32_VideoController | Select Name,AdapterRAM; (Get-PSDrive C).Free`
+- **A15 (laptop half), B14, and every stage that says Kaggle or GPU:** the user runs these. See analysis A-009.
+
+## Facts to remember
+
+- Laptop: i3 11th gen, 8 GB RAM, Windows (confirm at A04).
+- Burn has no automatic mixed precision as far as checked (analysis A-002).
+- burn-tch is deprecated; benchmark tch-rs directly.
+- Use the Device API of Burn 0.22; do not copy older examples.
+- Plan stage order changed on 2026-12-23 11:04 IST: 3 Resume, 4 Data, 5 Baseline, 6 Dashboard, 7 Compare. First version = plan stages 1 to 7 = stages.md groups A to M.
+
+## Before you finish a session
+
+1. Update stage statuses in stages.md and the Done count.
+2. Add a worklog.md entry: date and time, what was done, test results, commit ID, what is next.
+3. Add analysis.md entries for anything learned.
+4. Rewrite "Current state" above and add a handover entry below.
+
+## Handover entries
+
+### H-001 · 2026-12-21 21:53 IST
+Planning done: split the plan into 319 stages and created the record files. No code yet. Next: A01.
+
+### H-002 · 2026-12-23 10:59 IST
+Re-checked the records. plan.md matches the source file exactly. Added stage E07 (bf16 option) that the first pass missed; total is now 320. No code yet. Next: A01.
+
+### H-003 · 2026-12-23 11:04 IST
+Applied D-002 and D-003 as accepted by the user. plan.md, stages.md, decisions.md, analysis.md (A-008) updated; plan_original.md added. New stage R10; total 321. No code yet. Next: A01.

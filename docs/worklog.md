@@ -1,0 +1,33 @@
+# OSRI work log
+
+Created: 2026-12-21 21:53 IST
+Last updated: 2026-12-23 11:08 IST
+
+Newest entry at the bottom.
+
+## W-001 · 2026-12-21 21:53 IST
+- Read OSRI-full-plan.md.
+- Checked Burn 0.22, fp16 support, tch-rs and Kaggle limits on the web.
+- Created README.md, plan.md, stages.md, analysis.md, decisions.md, context_for_next_agent.md, worklog.md.
+- Checked by script: all 108 settings rows in the plan map to stages.
+- No code written; no stage started.
+
+## W-002 · 2026-12-23 10:59 IST
+- Verified plan.md is byte-identical to OSRI-full-plan.md and all 320 stage IDs are unique.
+- Found that the plan's bf16 precision option had no stage; added E07 to stages.md.
+- Updated totals in stages.md, analysis.md (A-006, new A-007) and context_for_next_agent.md (H-002).
+
+## W-003 · 2026-12-23 11:04 IST
+- User accepted D-002 and D-003 ("ok do them accordingly").
+- Saved the original plan as plan_original.md. Edited plan.md (family list, GLU/SwiGLU surgery, validation rule, loss per byte, tolerance, stage order 3 Resume ... 7 Compare, stage-range references 1 to 7).
+- stages.md: group headings renumbered, added R10, total 321. decisions.md: D-002 and D-003 marked accepted. analysis.md: A-005 marked resolved, added A-008. context_for_next_agent.md: H-003.
+
+## W-004 · 2026-12-23 11:08 IST · Build starts: group A
+- Records moved into docs/ (D-004). Added tools/stage.py (D-006). A01 and A04 wait on the user (D-005).
+- Entries below are written by tools/stage.py, one line per status change.
+- 11:08 IST A02 done: git 2.43.0 already installed
+- 11:08 IST A03 done: rustc 1.97.0 and cargo 1.97.0 (needs 1.95 or newer)
+- 11:08 IST A05 done: commit 65f143c
+- 11:08 IST A01 blocked: needs the user's answer, see context_for_next_agent.md
+- 11:08 IST A04 blocked: container facts in analysis A-009; laptop output needed from the user
+- 11:08 IST A06 done: docs/ added to the repository

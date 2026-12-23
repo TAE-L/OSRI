@@ -1,0 +1,84 @@
+# OSRI analysis
+
+Created: 2026-12-21 21:53 IST
+Last updated: 2026-12-23 11:08 IST
+
+Append new entries at the bottom with date and time. Do not rewrite old ones; add a new entry that says it replaces them.
+Web facts below were looked up on 2026-12-21. Recheck them when you reach the stage that depends on them.
+
+## A-001 · 2026-12-21 21:53 IST · Burn 0.22: what differs from the plan's assumptions
+
+- Latest listed release is 0.22.1 (2026-10-20); it needs Rust 1.95 or newer.
+- The backend is now chosen at run time through a `Device`, so older tutorials with `Backend` type parameters will not compile.
+- LibTorch (burn-tch) and NdArray backends are deprecated. The CPU backend to use is Flex.
+- The plan's tch-rs benchmark is still possible by using tch-rs directly. It means writing the model twice (group D).
+- Checkpoints use Burn's "burnpack" format; safetensors is available as a feature. Plan: weights in safetensors, optimizer state in burnpack.
+- Muon and Lion are already included, so they need not be written. Muon suits weight matrices; biases and embeddings should use AdamW.
+- The Burn link in the plan's tech table points to the `burn-remote` crate page, not Burn itself.
+
+Sources: https://burn.dev/books/burn/migrating-to-0.22.html · https://docs.rs/crate/burn-optim/0.22.0/source/README.md · https://github.com/tracel-ai/burn/releases/tag/v0.22.0 · https://zairalabs.ai/guide/libraries/burn/
+
+## A-002 · 2026-12-21 21:53 IST · Largest technical risk: no automatic mixed precision
+
+The plan asks for fp16 on the T4 with automatic loss scaling. A Burn feature request for automatic mixed precision and fp16 gradient scaling (#5696) asks for exactly this (copy read was dated 2026-09-27), and a third-party study of Burn 0.21 found none. So assume we build it ourselves: group E. fp16 without loss scaling can silently lose small gradients.
+Recheck the issue at stage E01. If Burn has added it by then, use Burn's version.
+
+Sources: https://github.com/tracel-ai/burn/issues/5696 · https://docs.rs/crate/thrust-rl/latest/source/docs/FP16_FEASIBILITY.md
+
+## A-003 · 2026-12-21 21:53 IST · Kaggle limits (third-party guides, not Kaggle's own page)
+
+- GPU offered: two T4s. The P100 was retired on 2026-09-15.
+- About 30 GPU hours a week (varies); one session up to 12 hours; 20 GB kept in /kaggle/working.
+- The quota runs while a GPU session is open, so build with the GPU off and reuse the built program (C04, C05).
+- Two T4s allow multi-GPU tests (GG02) without renting.
+- With 3 seeds per result, a baseline of about 2-3 GPU hours per seed uses 6-9 of the ~30 weekly hours. This is a suggested ceiling, not a plan requirement.
+
+Sources: https://fastero.com/blog/kaggle-gpu · https://gabrubuilds.com/guides/kaggle-free-gpu/
+
+## A-004 · 2026-12-21 21:53 IST · Laptop limits
+
+Known from the user outside the plan: ASUS notebook, i3 11th gen, 8 GB RAM, 256 GB NVMe, Windows. Confirm at A04.
+- Assume no NVIDIA GPU until checked; GPU work happens on Kaggle.
+- LTO with one codegen unit needs a lot of memory. If a build runs out, use `-j 2` or lighter settings for development builds.
+- `perf` is a Linux tool. On Windows use another profiler, or profile on Kaggle. Whether Nsight Systems runs inside Kaggle is not verified.
+
+## A-005 · 2026-12-21 21:53 IST · Problems found in the plan (not yet changed in plan.md)
+
+**Status: P1-P6 resolved on 2026-12-23 11:04 IST (see A-008).**
+
+| No. | Problem | Suggested fix |
+| --- | --- | --- |
+| P1 | Settings table lists families as transformer, MLP, CNN, RNN, state-space; the family table also has Hybrid, RWKV, Custom | Use the family table's list |
+| P2 | Activation is marked Restart, but GLU and SwiGLU change the weight shapes | Mark switching to or from them as Surgery |
+| P3 | Loss per token cannot be compared between different tokenizers | Also report loss per byte (stage I05) |
+| P4 | Label smoothing and loss weights would change the validation number | Validation always uses plain cross-entropy (J01) |
+| P5 | "Nearly the same curve" has no number | Set a tolerance at F12; GPU runs may not be bit-identical |
+| P6 | The baseline (stage 4) comes before resume (stage 7), but Kaggle sessions end | Build resume first (see decisions.md D-002) |
+| P7 | No build stage for playground, sweeps, dataset creator, post-training, testing, scaling and more | Added as groups in stages.md |
+
+## A-006 · 2026-12-21 21:53 IST · Scope
+
+321 stages. Groups A to M are the first product version (146 stages). Build those before looking at the rest. No time estimate is given: it depends on hours per week, which is not known yet.
+The pass tests written in stages.md beyond those in the plan are proposals and can be tightened.
+
+## A-007 · 2026-12-23 10:59 IST · Correction: bf16 had no stage
+The plan lists bf16 as a precision option. The first version of stages.md had no stage for it. Added E07. The T4 has no bf16 support, so E07 only has to work on CPU or a newer GPU and must refuse cleanly on a T4. Total is now 320 stages (A-006 updated).
+
+## A-008 · 2026-12-23 11:04 IST · D-002 and D-003 applied
+The user accepted both decisions. Changes made:
+- P6/D-002: plan.md now builds resume before the baseline. Plan stage order is 1 Tiny, 2 Recording, 3 Resume, 4 Data, 5 Baseline, 6 Dashboard, 7 Compare. The first version is stages 1 to 7. stages.md headings use the new numbers. Stages 8 to 11 keep their numbers.
+- P1: Model family list in plan.md now matches the family table.
+- P2: Switching to or from GLU/SwiGLU is Surgery. New stage R10 covers it. Total is now 321 (A-006 updated; A-007 said 320 at the time).
+- P3: plan.md Comparing runs now requires loss per byte (stage I05 builds it).
+- P4: plan.md states validation is always plain cross-entropy (stage J01 builds it).
+- P5: plan.md stage 2 asks for a written tolerance (stage F12 builds it).
+The unchanged original is kept in plan_original.md.
+
+## A-009 · 2026-12-23 11:08 IST · Where the build runs, and what that means
+The agent builds in a cloud Linux container. It is **not** the user's laptop and **not** Kaggle.
+- Container: x86_64, 2 CPU cores, 8 GB RAM (8023 MB), no NVIDIA GPU, git 2.43.0, rustc/cargo 1.97.0, rustup 1.28.2, no sccache at start.
+- Network: crates.io works. static.rust-lang.org is blocked, so rustup cannot download new toolchains or components. Use only what is installed. Do not pin a toolchain file that asks for a different version.
+- GPU stages (C06 onward) and the i3 run (B14) cannot be passed here. They need Kaggle or the laptop, run by the user.
+- Timings from this container are not comparable with the laptop or Kaggle. Always record the machine next to a speed number.
+- The release profile uses target-cpu=native (A15). A program built on one machine can crash with "illegal instruction" on another CPU. Build on the machine that will run it. Do not copy a built program from the container to the laptop.
+- The container has the same RAM as the laptop (8 GB), so a release build here that succeeds is a useful but not final test for A15.
