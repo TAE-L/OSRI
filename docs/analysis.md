@@ -1,7 +1,7 @@
 # OSRI analysis
 
 Created: 2026-12-21 21:53 IST
-Last updated: 2026-12-23 11:08 IST
+Last updated: 2026-12-23 11:30 IST
 
 Append new entries at the bottom with date and time. Do not rewrite old ones; add a new entry that says it replaces them.
 Web facts below were looked up on 2026-12-21. Recheck them when you reach the stage that depends on them.
@@ -82,3 +82,9 @@ The agent builds in a cloud Linux container. It is **not** the user's laptop and
 - Timings from this container are not comparable with the laptop or Kaggle. Always record the machine next to a speed number.
 - The release profile uses target-cpu=native (A15). A program built on one machine can crash with "illegal instruction" on another CPU. Build on the machine that will run it. Do not copy a built program from the container to the laptop.
 - The container has the same RAM as the laptop (8 GB), so a release build here that succeeds is a useful but not final test for A15.
+
+## A-010 · 2026-12-23 11:30 IST · Build times and sccache (measured in the container)
+- sccache 0.22.0 installed with `cargo install sccache --locked` (the GitHub download route is blocked here). It lives in ~/.cargo/bin. On the user's laptop, install it the same way.
+- It is switched on by `tools/check.sh` when present, and by `export RUSTC_WRAPPER=sccache`. It is deliberately not in `.cargo/config.toml`, so builds work without it.
+- Debug build of the `model` crate with Burn: 124 s cold, 15 s after `cargo clean` with a warm cache (128 of 128 cache hits). It does not cache the project's own incremental crates.
+- Release build of the same with fat LTO: 252 s, largest process 1450 MB. The `model` crate does not use Burn code yet, so LTO cost will rise once it does. Re-measure at stage B14 and on the laptop.

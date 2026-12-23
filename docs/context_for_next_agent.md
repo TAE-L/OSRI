@@ -1,7 +1,7 @@
 # Context for the next agent
 
 Created: 2026-12-21 21:53 IST
-Last updated: 2026-12-23 11:27 IST
+Last updated: 2026-12-23 11:30 IST
 
 Read this first, then stages.md, decisions.md and the latest worklog.md entries. All records are in the `docs/` folder. Give the user records as one zip, not many files (D-004).
 
@@ -19,9 +19,9 @@ OSRI (Openweight System for Research and Innovation): one app to pick data, set 
 
 ## Current state
 
-- Stage: none started. 0 of 321 done.
-- Code: none written yet.
-- **Next action: A01.** (A02 and A03 can be done the same day.)
+- Stage: group A finished except A01 and A04 (waiting on the user). 16 of 321 done.
+- Code: empty workspace with crates data, model, train, record, server and cli; Burn =0.22.1 pinned; `tools/check.sh` passes.
+- **Next action: B01** (group B, tiny trainer). A01 and A04 stay open until the user answers (see below).
 - Waiting on the user: nothing. D-002 and D-003 were accepted and applied on 2026-12-23 11:04 IST.
 
 ## Where the code lives
@@ -60,3 +60,6 @@ Re-checked the records. plan.md matches the source file exactly. Added stage E07
 
 ### H-003 · 2026-12-23 11:04 IST
 Applied D-002 and D-003 as accepted by the user. plan.md, stages.md, decisions.md, analysis.md (A-008) updated; plan_original.md added. New stage R10; total 321. No code yet. Next: A01.
+
+### H-004 · 2026-12-23 11:30 IST
+Built group A: stages A02, A03, A05 to A18 are done (A17 last). A01 and A04 wait on the user. Code is pushed to GitHub (D-008). Container facts in analysis A-009, build times in A-010. Next: B01.

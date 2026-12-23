@@ -1,7 +1,7 @@
 # OSRI work log
 
 Created: 2026-12-21 21:53 IST
-Last updated: 2026-12-23 11:27 IST
+Last updated: 2026-12-23 11:30 IST
 
 Newest entry at the bottom.
 
@@ -43,3 +43,4 @@ Newest entry at the bottom.
 - 11:12 IST A16 done: burn =0.22.1 (features std autodiff flex); fresh clone has identical Cargo.lock and builds with --locked
 - 11:18 IST A18 done: tools/check.sh runs fmt, clippy, test; passes; fails on bad formatting
 - 11:27 IST pushed main to https://github.com/TAE-L/OSRI (D-008)
+- 11:30 IST A17 done: sccache 0.22.0: rebuild after clean 15 s vs 124 s cold, 128/128 hits
