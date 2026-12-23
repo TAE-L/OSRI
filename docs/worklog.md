@@ -38,3 +38,4 @@ Newest entry at the bottom.
 - 11:08 IST A11 done: crate record builds; 1 test passes
 - 11:08 IST A12 done: crate server builds; 1 test passes
 - 11:09 IST A13 done: cargo run -p cli prints osri 0.1.0
+- 11:09 IST A14 done: folders configs corpora runs with .gitkeep
