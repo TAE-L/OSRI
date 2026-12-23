@@ -39,3 +39,4 @@ Newest entry at the bottom.
 - 11:08 IST A12 done: crate server builds; 1 test passes
 - 11:09 IST A13 done: cargo run -p cli prints osri 0.1.0
 - 11:09 IST A14 done: folders configs corpora runs with .gitkeep
+- 11:09 IST A15 done: release profile lto=fat codegen-units=1; target-cpu=native in .cargo/config.toml; trivial workspace built in 4.6s, peak 171 MB in the container. Re-measure after Burn is added (A16) and on the laptop

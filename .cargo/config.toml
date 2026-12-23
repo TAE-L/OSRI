@@ -1,0 +1,4 @@
+# Build for the CPU of the machine that runs the build. A program built here may crash with
+# "illegal instruction" on a different CPU, so build on the machine that will run it.
+[build]
+rustflags = ["-C", "target-cpu=native"]
