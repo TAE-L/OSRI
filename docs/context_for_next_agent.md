@@ -1,7 +1,7 @@
 # Context for the next agent
 
 Created: 2026-12-21 21:53 IST
-Last updated: 2026-12-23 11:08 IST
+Last updated: 2026-12-23 11:27 IST
 
 Read this first, then stages.md, decisions.md and the latest worklog.md entries. All records are in the `docs/` folder. Give the user records as one zip, not many files (D-004).
 
@@ -23,6 +23,10 @@ OSRI (Openweight System for Research and Innovation): one app to pick data, set 
 - Code: none written yet.
 - **Next action: A01.** (A02 and A03 can be done the same day.)
 - Waiting on the user: nothing. D-002 and D-003 were accepted and applied on 2026-12-23 11:04 IST.
+
+## Where the code lives
+
+GitHub: https://github.com/TAE-L/OSRI (remote `origin`, branch `main`). First push 2026-12-23 11:27 IST: history up to A18. In a new session the agent may need to be given access to the repository first (the add_repo tool), then `git push origin main`. The remote reports the repo moved to the capitalised name OSRI; the lower-case address still works.
 
 ## Needs the user (open items)
 

@@ -1,7 +1,7 @@
 # OSRI work log
 
 Created: 2026-12-21 21:53 IST
-Last updated: 2026-12-23 11:18 IST
+Last updated: 2026-12-23 11:27 IST
 
 Newest entry at the bottom.
 
@@ -42,3 +42,4 @@ Newest entry at the bottom.
 - 11:09 IST A15 done: release profile lto=fat codegen-units=1; target-cpu=native in .cargo/config.toml; trivial workspace built in 4.6s, peak 171 MB in the container. Re-measure after Burn is added (A16) and on the laptop
 - 11:12 IST A16 done: burn =0.22.1 (features std autodiff flex); fresh clone has identical Cargo.lock and builds with --locked
 - 11:18 IST A18 done: tools/check.sh runs fmt, clippy, test; passes; fails on bad formatting
+- 11:27 IST pushed main to https://github.com/TAE-L/OSRI (D-008)
