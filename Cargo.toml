@@ -8,6 +8,10 @@ edition = "2024"
 rust-version = "1.95"
 publish = false
 
+[workspace.dependencies]
+# Pinned exactly (stage A16). Change only through a decision in docs/decisions.md.
+burn = { version = "=0.22.1", default-features = false, features = ["std", "autodiff", "flex"] }
+
 [profile.release]
 lto = "fat"
 codegen-units = 1
