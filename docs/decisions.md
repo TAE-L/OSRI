@@ -1,7 +1,7 @@
 # OSRI decisions and plan changes
 
 Created: 2026-12-21 21:53 IST
-Last updated: 2026-12-23 11:07 IST
+Last updated: 2026-12-23 11:08 IST
 
 Status: `proposed` (waiting for the user), `accepted`, `rejected`.
 
@@ -19,4 +19,4 @@ Status: `proposed` (waiting for the user), `accepted`, `rejected`.
 | D-004 | 2026-12-23 11:07 IST | All records live in the `docs/` folder of the repository. Deliver them to the user as one zip, never as many separate files | User's instruction ("put it in a folder") | accepted | all docs; README.md |
 | D-005 | 2026-12-23 11:07 IST | Stages A01 (needs the user's answer) and A04 (needs the user's laptop) may stay open while later stages that do not depend on them go ahead. Rule 2 in stages.md is read as "do not start a stage before the stages it depends on have passed" | These two stages cannot be done by the agent alone | accepted | stages.md, context_for_next_agent.md |
 | D-006 | 2026-12-23 11:07 IST | Add `tools/stage.py` to update stage status, the Done count and the worklog with one command. It is not a plan stage | Hand-editing 321 rows invites mistakes | accepted | stages.md, worklog.md, context_for_next_agent.md |
-
+| D-007 | 2026-12-23 11:08 IST | Change the pass test of A07 from `cargo build` to `cargo metadata --no-deps` | Tested: cargo build fails on a workspace with no members, by design | accepted (agent, small fix) | stages.md |

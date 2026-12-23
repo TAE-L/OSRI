@@ -3,7 +3,7 @@
 Created: 2026-12-21 21:53 IST
 Last updated: 2026-12-23 11:08 IST
 Source: plan.md (revised 2026-12-23 11:04 IST by D-002 and D-003; the original draft is plan_original.md). Plan stage numbers in group headings follow the revised plan: resume is now plan stage 3, so data is 4, baseline 5, dashboard 6, compare 7.
-Total: 321 stages in 33 groups. Done: 4.
+Total: 321 stages in 33 groups. Done: 5.
 
 ## Rules
 
@@ -40,7 +40,7 @@ Needs: nothing
 | A04 | Record laptop facts: CPU, RAM, free disk, GPU | Written in context_for_next_agent.md | blocked 2026-12-23 11:08 IST (container facts in analysis A-009; laptop output needed from the user) |
 | A05 | Create the Git repository and .gitignore (target, corpora, runs) | First commit exists | done 2026-12-23 11:08 IST (commit 65f143c) |
 | A06 | Add the handover .md files to the repository | All files committed | done 2026-12-23 11:08 IST (docs/ added to the repository) |
-| A07 | Create an empty Cargo workspace | `cargo build` succeeds | todo |
+| A07 | Create an empty Cargo workspace | `cargo metadata --no-deps` succeeds (cargo build refuses a workspace with no members, see D-007) | done 2026-12-23 11:08 IST (empty workspace; cargo metadata passes) |
 | A08 | Add crate `data` | Workspace builds and `cargo test` runs | todo |
 | A09 | Add crate `model` | Same | todo |
 | A10 | Add crate `train` | Same | todo |
