@@ -1,9 +1,9 @@
 # OSRI stages
 
 Created: 2026-12-21 21:53 IST
-Last updated: 2026-12-23 11:08 IST
+Last updated: 2026-12-23 11:09 IST
 Source: plan.md (revised 2026-12-23 11:04 IST by D-002 and D-003; the original draft is plan_original.md). Plan stage numbers in group headings follow the revised plan: resume is now plan stage 3, so data is 4, baseline 5, dashboard 6, compare 7.
-Total: 321 stages in 33 groups. Done: 10.
+Total: 321 stages in 33 groups. Done: 11.
 
 ## Rules
 
@@ -46,7 +46,7 @@ Needs: nothing
 | A10 | Add crate `train` | Same | done 2026-12-23 11:08 IST (crate train builds; 1 test passes) |
 | A11 | Add crate `record` | Same | done 2026-12-23 11:08 IST (crate record builds; 1 test passes) |
 | A12 | Add crate `server` | Same | done 2026-12-23 11:08 IST (crate server builds; 1 test passes) |
-| A13 | Add program `cli` that prints its version | `cargo run -p cli` prints it | todo |
+| A13 | Add program `cli` that prints its version | `cargo run -p cli` prints it | done 2026-12-23 11:09 IST (cargo run -p cli prints osri 0.1.0) |
 | A14 | Create `configs`, `corpora`, `runs` folders | Present in the repo or created at start | todo |
 | A15 | Add release profile: LTO, one codegen unit; set target-cpu=native | `cargo build --release` succeeds on 8 GB RAM | todo |
 | A16 | Pin Burn 0.22.x and commit Cargo.lock | A fresh clone builds the same versions | todo |

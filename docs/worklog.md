@@ -1,7 +1,7 @@
 # OSRI work log
 
 Created: 2026-12-21 21:53 IST
-Last updated: 2026-12-23 11:08 IST
+Last updated: 2026-12-23 11:09 IST
 
 Newest entry at the bottom.
 
@@ -37,3 +37,4 @@ Newest entry at the bottom.
 - 11:08 IST A10 done: crate train builds; 1 test passes
 - 11:08 IST A11 done: crate record builds; 1 test passes
 - 11:08 IST A12 done: crate server builds; 1 test passes
+- 11:09 IST A13 done: cargo run -p cli prints osri 0.1.0
