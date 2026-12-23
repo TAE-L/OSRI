@@ -1,0 +1,7 @@
+/target
+/corpora/*
+!/corpora/.gitkeep
+/runs/*
+!/runs/.gitkeep
+*.swp
+.DS_Store
