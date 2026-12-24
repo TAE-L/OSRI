@@ -3,7 +3,7 @@
 Created: 2026-12-21 21:53 IST
 Last updated: 2026-12-24 09:18 IST
 Source: plan.md (revised 2026-12-23 11:04 IST by D-002 and D-003; the original draft is plan_original.md). Plan stage numbers in group headings follow the revised plan: resume is now plan stage 3, so data is 4, baseline 5, dashboard 6, compare 7.
-Total: 332 stages in 34 groups. Done: 27.
+Total: 332 stages in 34 groups. Done: 28.
 
 ## Rules
 
@@ -69,7 +69,7 @@ Needs: A
 | B08 | Build the feed-forward layer | Shape test passes | done 2026-12-24 09:17 IST (FeedForward down(gelu(up(x))): shape test and per-position independence test pass; check.sh exit 0) |
 | B09 | Build one block with normalisation and residuals | Shape and finite-gradient tests pass | done 2026-12-24 09:17 IST (Block: pre-norm attention and feed-forward with residuals; shape test and finite non-zero gradients to input and four weight matrices; check.sh exit 0) |
 | B10 | Stack blocks and add the output head (about 1M parameters) | Parameter count printed, near 1M | done 2026-12-24 09:18 IST (Transformer: embedding, 5 blocks, final norm, head; 1,073,792 parameters equals the hand count; logits [batch seq 256]; future byte cannot change earlier logits; check.sh exit 0) |
-| B11 | Add cross-entropy loss | Untrained loss is near ln(256) = 5.55 | todo |
+| B11 | Add cross-entropy loss | Untrained loss is near ln(256) = 5.55 | done 2026-12-24 09:18 IST (next_byte_loss: equal scores give exactly ln(256) within 1e-4; untrained tiny model loss within 0.6 of 5.545; check.sh exit 0) |
 | B12 | Add one AdamW step | Loss drops on the fixed batch | todo |
 | B13 | Add `cli train` loop printing step, loss and time | Runs for the requested steps | todo |
 | B14 | Overfit the one fixed batch | Loss below 0.05 | todo |

@@ -6,3 +6,6 @@ rust-version.workspace = true
 publish.workspace = true
 
 [dependencies]
+burn = { workspace = true }
+data = { path = "../data" }
+model = { path = "../model" }

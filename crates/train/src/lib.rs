@@ -1,16 +1,79 @@
-//! OSRI `train` crate. Placeholder created at stage A10; real code comes in later stages.
+//! OSRI `train` crate: the training loop. It must work without the interface.
+
+use burn::nn::loss::CrossEntropyLossConfig;
+use burn::tensor::{Device, Int, Tensor, TensorData};
+use data::Batch;
 
 /// Name of this crate, used by the first smoke test.
 pub fn name() -> &'static str {
     "train"
 }
 
+/// Turn a byte [`Batch`] into two integer tensors of shape `[batch, seq]`: inputs and targets.
+pub fn batch_to_tensors(batch: &Batch, device: &Device) -> (Tensor<2, Int>, Tensor<2, Int>) {
+    let shape = [batch.batch_size, batch.seq_len];
+    let to_tensor = |bytes: &[u8]| {
+        let ids: Vec<i64> = bytes.iter().map(|b| i64::from(*b)).collect();
+        Tensor::<2, Int>::from_data(TensorData::new(ids, shape), device)
+    };
+    (to_tensor(&batch.inputs), to_tensor(&batch.targets))
+}
+
+/// Mean cross-entropy between `logits` `[batch, seq, vocab]` and the target ids `[batch, seq]`.
+/// Returns a one-element tensor. Stage B11.
+pub fn next_byte_loss(logits: Tensor<3>, targets: Tensor<2, Int>) -> Tensor<1> {
+    let [batch, seq, vocab] = logits.dims();
+    let device = logits.device();
+    let loss = CrossEntropyLossConfig::new().init(&device);
+    loss.forward(
+        logits.reshape([batch * seq, vocab]),
+        targets.reshape([batch * seq]),
+    )
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
+    use model::transformer::TransformerConfig;
+
+    const TEXT: &[u8] =
+        b"It was the best of times, it was the worst of times, it was the age of wisdom.";
 
     #[test]
     fn reports_its_name() {
         assert_eq!(name(), "train");
+    }
+
+    #[test]
+    fn batch_converts_to_integer_tensors() {
+        let device = model::cpu_device();
+        let batch = data::fixed_batch(TEXT, 3, 8, 1).unwrap();
+        let (inputs, targets) = batch_to_tensors(&batch, &device);
+        assert_eq!(inputs.dims(), [3, 8]);
+        assert_eq!(targets.dims(), [3, 8]);
+        let ids = inputs.into_data().try_into_vec_as::<i64>().unwrap();
+        assert_eq!(ids[0], i64::from(batch.inputs[0]));
+    }
+
+    #[test]
+    fn equal_scores_give_exactly_ln_vocab() {
+        // With every score equal the model is guessing among 256 bytes: loss = ln(256).
+        let device = model::cpu_device();
+        let logits = Tensor::<3>::zeros([2, 5, 256], &device);
+        let targets = Tensor::<2, Int>::from_ints([[1, 2, 3, 4, 5], [6, 7, 8, 9, 10]], &device);
+        let loss = next_byte_loss(logits, targets).into_scalar::<f32>();
+        assert!((loss - 256f32.ln()).abs() < 1e-4, "loss was {loss}");
+    }
+
+    #[test]
+    fn untrained_model_loss_is_near_ln_256() {
+        let device = model::cpu_device();
+        device.seed(0);
+        let net = TransformerConfig::tiny().init(&device);
+        let batch = data::fixed_batch(TEXT, 4, 32, 3).unwrap();
+        let (inputs, targets) = batch_to_tensors(&batch, &device);
+        let loss = next_byte_loss(net.forward(inputs), targets).into_scalar::<f32>();
+        // ln(256) = 5.545. A fresh model is slightly worse than guessing evenly.
+        assert!((loss - 5.545).abs() < 0.6, "untrained loss was {loss}");
     }
 }

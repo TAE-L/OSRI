@@ -61,3 +61,4 @@ Newest entry at the bottom.
 - 09:17 IST B08 done: FeedForward down(gelu(up(x))): shape test and per-position independence test pass; check.sh exit 0
 - 09:17 IST B09 done: Block: pre-norm attention and feed-forward with residuals; shape test and finite non-zero gradients to input and four weight matrices; check.sh exit 0
 - 09:18 IST B10 done: Transformer: embedding, 5 blocks, final norm, head; 1,073,792 parameters equals the hand count; logits [batch seq 256]; future byte cannot change earlier logits; check.sh exit 0
+- 09:18 IST B11 done: next_byte_loss: equal scores give exactly ln(256) within 1e-4; untrained tiny model loss within 0.6 of 5.545; check.sh exit 0

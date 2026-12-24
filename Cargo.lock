@@ -5823,6 +5823,11 @@ dependencies = [
 [[package]]
 name = "train"
 version = "0.1.0"
+dependencies = [
+ "burn",
+ "data",
+ "model",
+]
 
 [[package]]
 name = "triple_arena"
