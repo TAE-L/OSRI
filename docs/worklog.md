@@ -1,7 +1,7 @@
 # OSRI work log
 
 Created: 2026-12-21 21:53 IST
-Last updated: 2026-12-24 09:14 IST
+Last updated: 2026-12-24 09:15 IST
 
 Newest entry at the bottom.
 
@@ -51,3 +51,4 @@ Newest entry at the bottom.
 - D-009 accepted by the user; plan.md, stages.md (group HH), decisions.md, analysis.md (A-012), context updated. Total 332.
 - Correction: a first commit applied D-009 only to plan.md and stages.md and said 331; the total is 332 (see analysis A-012). Also restored the A17 row note that a count check overwrote by mistake.
 - 09:14 IST B01 done: Device::flex() CPU; 2x3 times 3x2 matmul equals hand-checked [58 64 139 154]
+- 09:15 IST B02 done: autodiff on flex: gradient of sum(x*x) equals 2x for two inputs
