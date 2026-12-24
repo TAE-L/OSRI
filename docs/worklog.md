@@ -54,3 +54,4 @@ Newest entry at the bottom.
 - 09:15 IST B02 done: autodiff on flex: gradient of sum(x*x) equals 2x for two inputs
 - 09:15 IST B03 done: read_bytes: byte count equals file size, including non-ASCII text
 - 09:15 IST B04 done: input_target_pair: target is the input shifted by one; edge cases return None
+- 09:15 IST B05 done: SplitMix64 (matches reference values) and fixed_batch: same seed same batch, different seed differs
