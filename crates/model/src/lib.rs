@@ -1,5 +1,6 @@
 //! OSRI `model` crate: turns a config into a network.
 
+pub mod attention;
 pub mod embed;
 
 use burn::tensor::{Device, Tensor};

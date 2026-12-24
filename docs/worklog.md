@@ -56,3 +56,4 @@ Newest entry at the bottom.
 - 09:15 IST B04 done: input_target_pair: target is the input shifted by one; edge cases return None
 - 09:15 IST B05 done: SplitMix64 (matches reference values) and fixed_batch: same seed same batch, different seed differs
 - 09:16 IST B06 done: ByteEmbedding: token plus learned position embedding; shape [batch seq 32] test passes; position changes the vector; too-long input rejected
+- 09:16 IST B07 done: CausalSelfAttention: changing the last position leaves earlier outputs equal (diff below 1e-6); early change reaches later positions; heads must divide width
