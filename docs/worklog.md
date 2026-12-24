@@ -1,7 +1,7 @@
 # OSRI work log
 
 Created: 2026-12-21 21:53 IST
-Last updated: 2026-12-24 09:18 IST
+Last updated: 2026-12-24 09:19 IST
 
 Newest entry at the bottom.
 
@@ -62,3 +62,4 @@ Newest entry at the bottom.
 - 09:17 IST B09 done: Block: pre-norm attention and feed-forward with residuals; shape test and finite non-zero gradients to input and four weight matrices; check.sh exit 0
 - 09:18 IST B10 done: Transformer: embedding, 5 blocks, final norm, head; 1,073,792 parameters equals the hand count; logits [batch seq 256]; future byte cannot change earlier logits; check.sh exit 0
 - 09:18 IST B11 done: next_byte_loss: equal scores give exactly ln(256) within 1e-4; untrained tiny model loss within 0.6 of 5.545; check.sh exit 0
+- 09:19 IST B12 done: train_step with AdamW (lr 3e-3): loss falls on the same batch after one step; enabled burn feature optim (version still pinned =0.22.1); check.sh exit 0

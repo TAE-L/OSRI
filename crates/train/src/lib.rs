@@ -1,8 +1,10 @@
 //! OSRI `train` crate: the training loop. It must work without the interface.
 
 use burn::nn::loss::CrossEntropyLossConfig;
+use burn::optim::{GradientsParams, ModuleOptimizer};
 use burn::tensor::{Device, Int, Tensor, TensorData};
 use data::Batch;
+use model::transformer::Transformer;
 
 /// Name of this crate, used by the first smoke test.
 pub fn name() -> &'static str {
@@ -29,6 +31,24 @@ pub fn next_byte_loss(logits: Tensor<3>, targets: Tensor<2, Int>) -> Tensor<1> {
         logits.reshape([batch * seq, vocab]),
         targets.reshape([batch * seq]),
     )
+}
+
+/// One training step: forward, loss, backward, optimizer update. Returns the updated model and
+/// the loss measured before the update. Stage B12.
+///
+/// Reading the loss as a number waits for the device. That is fine on the CPU; later stages read
+/// it only every N steps (speed rule 3 in the plan).
+pub fn train_step(
+    model: Transformer,
+    optimizer: &mut ModuleOptimizer,
+    inputs: Tensor<2, Int>,
+    targets: Tensor<2, Int>,
+    learning_rate: f64,
+) -> (Transformer, f32) {
+    let loss = next_byte_loss(model.forward(inputs), targets);
+    let value = loss.clone().into_scalar::<f32>();
+    let grads = GradientsParams::from_grads(loss.backward(), &model);
+    (optimizer.step(learning_rate, model, grads), value)
 }
 
 #[cfg(test)]
@@ -75,5 +95,21 @@ mod tests {
         let loss = next_byte_loss(net.forward(inputs), targets).into_scalar::<f32>();
         // ln(256) = 5.545. A fresh model is slightly worse than guessing evenly.
         assert!((loss - 5.545).abs() < 0.6, "untrained loss was {loss}");
+    }
+
+    #[test]
+    fn one_adamw_step_lowers_the_loss_on_the_same_batch() {
+        use burn::optim::AdamWConfig;
+        let device = model::cpu_device().autodiff();
+        device.seed(0);
+        let net = TransformerConfig::tiny().init(&device);
+        let mut optimizer = AdamWConfig::new().init();
+        let batch = data::fixed_batch(TEXT, 4, 32, 3).unwrap();
+        let (inputs, targets) = batch_to_tensors(&batch, &device);
+
+        let (net, before) = train_step(net, &mut optimizer, inputs.clone(), targets.clone(), 3e-3);
+        let after = next_byte_loss(net.forward(inputs), targets).into_scalar::<f32>();
+        assert!(before.is_finite() && after.is_finite());
+        assert!(after < before, "loss went from {before} to {after}");
     }
 }

@@ -10,7 +10,7 @@ publish = false
 
 [workspace.dependencies]
 # Pinned exactly (stage A16). Change only through a decision in docs/decisions.md.
-burn = { version = "=0.22.1", default-features = false, features = ["std", "autodiff", "flex"] }
+burn = { version = "=0.22.1", default-features = false, features = ["std", "autodiff", "flex", "optim"] }
 
 [profile.release]
 lto = "fat"
