@@ -1,9 +1,9 @@
 # OSRI stages
 
 Created: 2026-12-21 21:53 IST
-Last updated: 2026-12-24 09:15 IST
+Last updated: 2026-12-24 09:16 IST
 Source: plan.md (revised 2026-12-23 11:04 IST by D-002 and D-003; the original draft is plan_original.md). Plan stage numbers in group headings follow the revised plan: resume is now plan stage 3, so data is 4, baseline 5, dashboard 6, compare 7.
-Total: 332 stages in 34 groups. Done: 22.
+Total: 332 stages in 34 groups. Done: 23.
 
 ## Rules
 
@@ -64,7 +64,7 @@ Needs: A
 | B03 | Read one text file as bytes | Byte count equals file size | done 2026-12-24 09:15 IST (read_bytes: byte count equals file size, including non-ASCII text) |
 | B04 | Cut bytes into input and target pairs shifted by one | Unit test on a short string passes | done 2026-12-24 09:15 IST (input_target_pair: target is the input shifted by one; edge cases return None) |
 | B05 | Make one fixed batch with a seed | Same seed gives the same batch | done 2026-12-24 09:15 IST (SplitMix64 (matches reference values) and fixed_batch: same seed same batch, different seed differs) |
-| B06 | Build the byte embedding and position encoding | Output shape test passes | todo |
+| B06 | Build the byte embedding and position encoding | Output shape test passes | done 2026-12-24 09:16 IST (ByteEmbedding: token plus learned position embedding; shape [batch seq 32] test passes; position changes the vector; too-long input rejected) |
 | B07 | Build causal self-attention | Changing a future byte does not change earlier outputs | todo |
 | B08 | Build the feed-forward layer | Shape test passes | todo |
 | B09 | Build one block with normalisation and residuals | Shape and finite-gradient tests pass | todo |

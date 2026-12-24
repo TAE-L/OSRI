@@ -1,7 +1,7 @@
 # OSRI work log
 
 Created: 2026-12-21 21:53 IST
-Last updated: 2026-12-24 09:15 IST
+Last updated: 2026-12-24 09:16 IST
 
 Newest entry at the bottom.
 
@@ -55,3 +55,4 @@ Newest entry at the bottom.
 - 09:15 IST B03 done: read_bytes: byte count equals file size, including non-ASCII text
 - 09:15 IST B04 done: input_target_pair: target is the input shifted by one; edge cases return None
 - 09:15 IST B05 done: SplitMix64 (matches reference values) and fixed_batch: same seed same batch, different seed differs
+- 09:16 IST B06 done: ByteEmbedding: token plus learned position embedding; shape [batch seq 32] test passes; position changes the vector; too-long input rejected

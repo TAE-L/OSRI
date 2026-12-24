@@ -1,5 +1,7 @@
 //! OSRI `model` crate: turns a config into a network.
 
+pub mod embed;
+
 use burn::tensor::{Device, Tensor};
 
 /// Name of this crate, used by the first smoke test.
