@@ -1,13 +1,15 @@
-<!-- Working copy of the plan. Created: 2026-12-21 21:53 IST. Last updated: 2026-12-23 11:04 IST.
-Started identical to OSRI-full-plan.md (kept as plan_original.md). Changed on 2026-12-23 11:04 IST by D-002 and D-003. Change it only after a decision is recorded in decisions.md. -->
+<!-- Working copy of the plan. Created: 2026-12-21 21:53 IST. Last updated: 2026-12-24 09:12 IST
+Started identical to OSRI-full-plan.md (kept as plan_original.md). Changed on 2026-12-23 11:04 IST by D-002 and D-003, and on 2026-12-24 09:12 IST by D-009. Change it only after a decision is recorded in decisions.md. -->
 
 # OSRI: Openweight System for Research and Innovation
 
-Draft plan · December 21, 2026 · Revised 2026-12-23 11:04 IST (decisions D-002, D-003; original in plan_original.md)
+Draft plan · December 21, 2026 · Revised 2026-12-24 09:12 IST (decisions D-002, D-003, D-009; original in plan_original.md)
 
 ## Goal
 
 One app where you pick data, set up a model, train it, watch it learn and compare runs to find what actually made it better or faster.
+
+OSRI is for anyone to test, research, make or use AI, whatever their hardware or background. It also teaches in depth how each part works and why runs break.
 
 The research target is to reach the same validation score with 10x less compute than a fixed baseline. The studio is the measuring tool for that.
 
@@ -280,6 +282,10 @@ Every change is logged with its step number. Otherwise you can’t explain the c
 6. **Playground:** prompt a checkpoint.
 
 Refresh the heavy visuals every few hundred steps. Drawing every neuron at every step would slow training badly.
+
+## Teaching layer
+
+Every setting and every warning comes with a plain-language explanation: what it does, what goes wrong if it is too high or too low, and how to see its effect in the app. When a run breaks, the app shows the chain of events behind it: warnings, setting changes with their step numbers, and checkpoints. Each model family and each network view gets a short "how it works" page. A new setting or warning is not finished until its explanation exists.
 
 ## Corpus selector
 

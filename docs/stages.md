@@ -1,9 +1,9 @@
 # OSRI stages
 
 Created: 2026-12-21 21:53 IST
-Last updated: 2026-12-23 11:37 IST
+Last updated: 2026-12-24 09:12 IST
 Source: plan.md (revised 2026-12-23 11:04 IST by D-002 and D-003; the original draft is plan_original.md). Plan stage numbers in group headings follow the revised plan: resume is now plan stage 3, so data is 4, baseline 5, dashboard 6, compare 7.
-Total: 321 stages in 33 groups. Done: 17.
+Total: 331 stages in 34 groups. Done: 17.
 
 ## Rules
 
@@ -265,6 +265,24 @@ Needs: L
 | M09 | Warn when data fingerprint, tokenizer or hardware differ | Warning appears | todo |
 | M10 | Group seeds and show the spread | 3 baseline seeds shown as one group | todo |
 | M11 | Run one full experiment: change one setting, 3 seeds, decide | Written result in analysis.md | todo |
+
+## HH. Teaching layer (D-009)
+
+Needs: M (HH08 also needs W, HH10 also needs Q). From HH02 on, every new setting or warning added in any stage must add its explanation entry in the same stage.
+
+| ID | Do | Passes when | Status |
+| --- | --- | --- | --- |
+| HH01 | Write the explanation format: what it does, too high or too low, how to see it in the app | A template and one example entry load without error | todo |
+| HH02 | Write explanation entries for every setting built so far | A test fails if any setting has no entry | todo |
+| HH03 | Make that test run in tools/check.sh | check.sh fails when a setting lacks an entry | todo |
+| HH04 | Show the explanation next to a setting in the browser | Text appears for a chosen setting | todo |
+| HH05 | Write explanations for each warning (loss spike, invalid numbers, memory risk), with likely causes and what to try | Every warning type has an entry | todo |
+| HH06 | Show the warning explanation on the Training screen | A forced loss spike shows its text | todo |
+| HH07 | Build the "why did this break" view: warnings, setting changes with steps, checkpoints in one list | A forced failure shows the chain of events | todo |
+| HH08 | Explain each network view with what healthy and unhealthy look like | Every view has text | todo |
+| HH09 | Explain Compare results in plain words, including "cause unknown" | Text shown beside the result | todo |
+| HH10 | Write a short "how it works" page for each model family built | One page per family | todo |
+| HH11 | Ask the user or a new reader to read the explanations and note what is unclear | Notes recorded in analysis.md | todo |
 
 ## N. Playground and generation
 
