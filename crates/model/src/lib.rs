@@ -2,6 +2,7 @@
 
 pub mod attention;
 pub mod embed;
+pub mod feed_forward;
 
 use burn::tensor::{Device, Tensor};
 

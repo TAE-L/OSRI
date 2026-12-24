@@ -1,9 +1,9 @@
 # OSRI stages
 
 Created: 2026-12-21 21:53 IST
-Last updated: 2026-12-24 09:16 IST
+Last updated: 2026-12-24 09:17 IST
 Source: plan.md (revised 2026-12-23 11:04 IST by D-002 and D-003; the original draft is plan_original.md). Plan stage numbers in group headings follow the revised plan: resume is now plan stage 3, so data is 4, baseline 5, dashboard 6, compare 7.
-Total: 332 stages in 34 groups. Done: 24.
+Total: 332 stages in 34 groups. Done: 25.
 
 ## Rules
 
@@ -66,7 +66,7 @@ Needs: A
 | B05 | Make one fixed batch with a seed | Same seed gives the same batch | done 2026-12-24 09:15 IST (SplitMix64 (matches reference values) and fixed_batch: same seed same batch, different seed differs) |
 | B06 | Build the byte embedding and position encoding | Output shape test passes | done 2026-12-24 09:16 IST (ByteEmbedding: token plus learned position embedding; shape [batch seq 32] test passes; position changes the vector; too-long input rejected) |
 | B07 | Build causal self-attention | Changing a future byte does not change earlier outputs | done 2026-12-24 09:16 IST (CausalSelfAttention: changing the last position leaves earlier outputs equal (diff below 1e-6); early change reaches later positions; heads must divide width) |
-| B08 | Build the feed-forward layer | Shape test passes | todo |
+| B08 | Build the feed-forward layer | Shape test passes | done 2026-12-24 09:17 IST (FeedForward down(gelu(up(x))): shape test and per-position independence test pass; check.sh exit 0) |
 | B09 | Build one block with normalisation and residuals | Shape and finite-gradient tests pass | todo |
 | B10 | Stack blocks and add the output head (about 1M parameters) | Parameter count printed, near 1M | todo |
 | B11 | Add cross-entropy loss | Untrained loss is near ln(256) = 5.55 | todo |
