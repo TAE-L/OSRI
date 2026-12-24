@@ -53,3 +53,4 @@ Newest entry at the bottom.
 - 09:14 IST B01 done: Device::flex() CPU; 2x3 times 3x2 matmul equals hand-checked [58 64 139 154]
 - 09:15 IST B02 done: autodiff on flex: gradient of sum(x*x) equals 2x for two inputs
 - 09:15 IST B03 done: read_bytes: byte count equals file size, including non-ASCII text
+- 09:15 IST B04 done: input_target_pair: target is the input shifted by one; edge cases return None

@@ -3,7 +3,7 @@
 Created: 2026-12-21 21:53 IST
 Last updated: 2026-12-24 09:15 IST
 Source: plan.md (revised 2026-12-23 11:04 IST by D-002 and D-003; the original draft is plan_original.md). Plan stage numbers in group headings follow the revised plan: resume is now plan stage 3, so data is 4, baseline 5, dashboard 6, compare 7.
-Total: 332 stages in 34 groups. Done: 20.
+Total: 332 stages in 34 groups. Done: 21.
 
 ## Rules
 
@@ -62,7 +62,7 @@ Needs: A
 | B01 | Create a CPU device (Burn flex) and multiply two matrices | Result matches a hand-checked value | done 2026-12-24 09:14 IST (Device::flex() CPU; 2x3 times 3x2 matmul equals hand-checked [58 64 139 154]) |
 | B02 | Turn on autodiff and take one gradient | Gradient matches the hand-checked value | done 2026-12-24 09:15 IST (autodiff on flex: gradient of sum(x*x) equals 2x for two inputs) |
 | B03 | Read one text file as bytes | Byte count equals file size | done 2026-12-24 09:15 IST (read_bytes: byte count equals file size, including non-ASCII text) |
-| B04 | Cut bytes into input and target pairs shifted by one | Unit test on a short string passes | todo |
+| B04 | Cut bytes into input and target pairs shifted by one | Unit test on a short string passes | done 2026-12-24 09:15 IST (input_target_pair: target is the input shifted by one; edge cases return None) |
 | B05 | Make one fixed batch with a seed | Same seed gives the same batch | todo |
 | B06 | Build the byte embedding and position encoding | Output shape test passes | todo |
 | B07 | Build causal self-attention | Changing a future byte does not change earlier outputs | todo |
