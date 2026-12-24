@@ -1,7 +1,7 @@
 # Context for the next agent
 
 Created: 2026-12-21 21:53 IST
-Last updated: 2026-12-23 11:37 IST
+Last updated: 2026-12-24 09:13 IST
 
 Read this first, then stages.md, decisions.md and the latest worklog.md entries. All records are in the `docs/` folder. Give the user records as one zip, not many files (D-004).
 
@@ -19,10 +19,10 @@ OSRI (Openweight System for Research and Innovation): one app to pick data, set 
 
 ## Current state
 
-- Stage: group A finished except A01 and A04 (waiting on the user). 16 of 321 done.
+- Stage: group A finished except A01 and A04 (waiting on the user). 17 of 332 done.
 - Code: empty workspace with crates data, model, train, record, server and cli; Burn =0.22.1 pinned; `tools/check.sh` passes.
 - **Next action: B01** (group B, tiny trainer). A01 and A04 stay open until the user answers (see below).
-- Waiting on the user: the list of likely users (A01) and D-009. D-002 and D-003 were accepted and applied on 2026-12-23 11:04 IST.
+- Waiting on the user: the list of likely users (A01). D-002 and D-003 were accepted and applied on 2026-12-23 11:04 IST.
 
 ## Where the code lives
 
@@ -32,7 +32,6 @@ GitHub: https://github.com/TAE-L/OSRI (remote `origin`, branch `main`). First pu
 
 - **A01 (partly answered):** the problem statement is in analysis A-011. The user still has to give 3-5 likely users to interview.
 - **RAM on the laptop:** the number was missing from the user's paste. Ask once more if it matters (`(Get-CimInstance Win32_ComputerSystem).TotalPhysicalMemory`).
-- **D-009 (teaching layer):** waiting on the user.
 - **A15 (laptop half), B14, and every stage that says Kaggle or GPU:** the user runs these. See analysis A-009.
 
 ## Facts to remember
@@ -41,6 +40,7 @@ GitHub: https://github.com/TAE-L/OSRI (remote `origin`, branch `main`). First pu
 - Burn has no automatic mixed precision as far as checked (analysis A-002).
 - burn-tch is deprecated; benchmark tch-rs directly.
 - Use the Device API of Burn 0.22; do not copy older examples.
+- Teaching layer (D-009, group HH) is in the plan. From HH02 on, a new setting or warning is not finished without its explanation entry.
 - Plan stage order changed on 2026-12-23 11:04 IST: 3 Resume, 4 Data, 5 Baseline, 6 Dashboard, 7 Compare. First version = plan stages 1 to 7 = stages.md groups A to M.
 
 ## Before you finish a session
@@ -66,3 +66,6 @@ Built group A: stages A02, A03, A05 to A18 are done (A17 last). A01 and A04 wait
 
 ### H-005 · 2026-12-23 11:37 IST
 User supplied the purpose statement (A01, partly) and laptop facts (A04 done). New decision D-009 proposed (teaching layer). Added docs/setup_windows.md for running the code on the laptop. Next: B01.
+
+### H-006 · 2026-12-24 09:13 IST
+User said "yep start": D-009 accepted and applied (group HH added, total 332), and group B started. Next: see the latest worklog entry.

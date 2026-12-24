@@ -1,7 +1,7 @@
 # OSRI analysis
 
 Created: 2026-12-21 21:53 IST
-Last updated: 2026-12-23 11:37 IST
+Last updated: 2026-12-24 09:13 IST
 
 Append new entries at the bottom with date and time. Do not rewrite old ones; add a new entry that says it replaces them.
 Web facts below were looked up on 2026-12-21. Recheck them when you reach the stage that depends on them.
@@ -58,7 +58,7 @@ Known from the user outside the plan: ASUS notebook, i3 11th gen, 8 GB RAM, 256 
 
 ## A-006 · 2026-12-21 21:53 IST · Scope
 
-321 stages. Groups A to M are the first product version (146 stages). Build those before looking at the rest. No time estimate is given: it depends on hours per week, which is not known yet.
+332 stages. Groups A to M are the first product version (146 stages). Build those before looking at the rest. No time estimate is given: it depends on hours per week, which is not known yet.
 The pass tests written in stages.md beyond those in the plan are proposals and can be tightened.
 
 ## A-007 · 2026-12-23 10:59 IST · Correction: bf16 had no stage
@@ -105,3 +105,7 @@ Still missing for A01: the list of 3-5 likely users to interview.
 - Disk is a hard limit. In the container the Burn debug build folder is 1.2 GB and the Cargo download cache 0.8 GB. A release build and the Rust and C++ tools add several GB more. Keep `target/` small (`cargo clean` after experiments) or point `CARGO_TARGET_DIR` at another drive.
 - The laptop has 2 cores like the container, so container build times are a fair guide for it, though the i3 may be slower.
 - "No matter their system constraints" matches this laptop: CPU-only and low-disk use must keep working, not only the Kaggle GPU path.
+
+## A-012 · 2026-12-24 09:13 IST · D-009 applied: teaching layer
+The user accepted D-009. Added plan.md section "Teaching layer" and a goal sentence taken from the user's purpose statement. Added group HH (11 stages) to stages.md. Total is now 332 in 34 groups (A-006 updated). Groups A to M are still 146 stages and are still the first product version. From HH02 on, every new setting or warning must ship with its explanation entry.
+Note: an earlier commit, "docs: apply D-009 teaching layer (group HH, 331 stages)", was made by mistake with only plan.md and stages.md changed, and its message and the Total line in stages.md said 331. The correct total is 332. Fixed in the following commit.

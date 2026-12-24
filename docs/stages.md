@@ -1,9 +1,9 @@
 # OSRI stages
 
 Created: 2026-12-21 21:53 IST
-Last updated: 2026-12-24 09:12 IST
+Last updated: 2026-12-24 09:13 IST
 Source: plan.md (revised 2026-12-23 11:04 IST by D-002 and D-003; the original draft is plan_original.md). Plan stage numbers in group headings follow the revised plan: resume is now plan stage 3, so data is 4, baseline 5, dashboard 6, compare 7.
-Total: 331 stages in 34 groups. Done: 17.
+Total: 332 stages in 34 groups. Done: 17.
 
 ## Rules
 

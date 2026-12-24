@@ -1,7 +1,7 @@
 # OSRI work log
 
 Created: 2026-12-21 21:53 IST
-Last updated: 2026-12-23 11:37 IST
+Last updated: 2026-12-24 09:13 IST
 
 Newest entry at the bottom.
 
@@ -46,3 +46,7 @@ Newest entry at the bottom.
 - 11:30 IST A17 done: sccache 0.22.0: rebuild after clean 15 s vs 124 s cold, 128/128 hits
 - 11:37 IST A04 done: laptop pasted by user: i3-1115G4 2 cores 4 threads, Intel UHD only, 13756067840 bytes free on C:. RAM value missing from paste; 8 GB is the user's earlier statement
 - 11:37 IST A01 blocked: problem statement received (analysis A-011); list of 3-5 likely users still needed
+
+## W-005 · 2026-12-24 09:13 IST · D-009 applied, group B starts
+- D-009 accepted by the user; plan.md, stages.md (group HH), decisions.md, analysis.md (A-012), context updated. Total 332.
+- Correction: a first commit applied D-009 only to plan.md and stages.md and said 331; the total is 332 (see analysis A-012). Also restored the A17 row note that a count check overwrote by mistake.
