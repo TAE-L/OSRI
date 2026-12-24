@@ -52,3 +52,4 @@ Newest entry at the bottom.
 - Correction: a first commit applied D-009 only to plan.md and stages.md and said 331; the total is 332 (see analysis A-012). Also restored the A17 row note that a count check overwrote by mistake.
 - 09:14 IST B01 done: Device::flex() CPU; 2x3 times 3x2 matmul equals hand-checked [58 64 139 154]
 - 09:15 IST B02 done: autodiff on flex: gradient of sum(x*x) equals 2x for two inputs
+- 09:15 IST B03 done: read_bytes: byte count equals file size, including non-ASCII text
