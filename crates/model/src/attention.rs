@@ -17,7 +17,7 @@ impl CausalSelfAttentionConfig {
     /// If `d_model` is not divisible by `n_heads` (the plan: "any that divides width").
     pub fn init(&self, device: &Device) -> CausalSelfAttention {
         assert!(
-            self.n_heads > 0 && self.d_model % self.n_heads == 0,
+            self.n_heads > 0 && self.d_model.is_multiple_of(self.n_heads),
             "d_model {} must be divisible by n_heads {}",
             self.d_model,
             self.n_heads

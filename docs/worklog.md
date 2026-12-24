@@ -1,7 +1,7 @@
 # OSRI work log
 
 Created: 2026-12-21 21:53 IST
-Last updated: 2026-12-24 09:16 IST
+Last updated: 2026-12-24 09:17 IST
 
 Newest entry at the bottom.
 
@@ -57,3 +57,4 @@ Newest entry at the bottom.
 - 09:15 IST B05 done: SplitMix64 (matches reference values) and fixed_batch: same seed same batch, different seed differs
 - 09:16 IST B06 done: ByteEmbedding: token plus learned position embedding; shape [batch seq 32] test passes; position changes the vector; too-long input rejected
 - 09:16 IST B07 done: CausalSelfAttention: changing the last position leaves earlier outputs equal (diff below 1e-6); early change reaches later positions; heads must divide width
+- 09:17 IST B07 correction: the B07 commit was made while clippy failed (manual modulo check; my pipeline hid the failure). Fixed with is_multiple_of; check.sh now passes. From here every commit is gated on the check script's exit code.
