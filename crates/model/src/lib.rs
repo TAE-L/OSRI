@@ -4,6 +4,7 @@ pub mod attention;
 pub mod block;
 pub mod embed;
 pub mod feed_forward;
+pub mod transformer;
 
 use burn::tensor::{Device, Tensor};
 

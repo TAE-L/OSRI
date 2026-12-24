@@ -1,7 +1,7 @@
 # OSRI work log
 
 Created: 2026-12-21 21:53 IST
-Last updated: 2026-12-24 09:17 IST
+Last updated: 2026-12-24 09:18 IST
 
 Newest entry at the bottom.
 
@@ -60,3 +60,4 @@ Newest entry at the bottom.
 - 09:17 IST B07 correction: the B07 commit was made while clippy failed (manual modulo check; my pipeline hid the failure). Fixed with is_multiple_of; check.sh now passes. From here every commit is gated on the check script's exit code.
 - 09:17 IST B08 done: FeedForward down(gelu(up(x))): shape test and per-position independence test pass; check.sh exit 0
 - 09:17 IST B09 done: Block: pre-norm attention and feed-forward with residuals; shape test and finite non-zero gradients to input and four weight matrices; check.sh exit 0
+- 09:18 IST B10 done: Transformer: embedding, 5 blocks, final norm, head; 1,073,792 parameters equals the hand count; logits [batch seq 256]; future byte cannot change earlier logits; check.sh exit 0
