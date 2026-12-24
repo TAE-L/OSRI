@@ -1,6 +1,7 @@
 //! OSRI `model` crate: turns a config into a network.
 
 pub mod attention;
+pub mod block;
 pub mod embed;
 pub mod feed_forward;
 

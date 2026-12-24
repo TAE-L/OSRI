@@ -25,8 +25,8 @@ impl FeedForwardConfig {
 /// `down(gelu(up(x)))`, applied to every position on its own.
 #[derive(Module, Debug)]
 pub struct FeedForward {
-    up: Linear,
-    down: Linear,
+    pub(crate) up: Linear,
+    pub(crate) down: Linear,
 }
 
 impl FeedForward {

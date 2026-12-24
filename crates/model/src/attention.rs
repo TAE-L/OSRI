@@ -36,10 +36,10 @@ impl CausalSelfAttentionConfig {
 /// Each position looks only at itself and earlier positions.
 #[derive(Module, Debug)]
 pub struct CausalSelfAttention {
-    query: Linear,
-    key: Linear,
-    value: Linear,
-    output: Linear,
+    pub(crate) query: Linear,
+    pub(crate) key: Linear,
+    pub(crate) value: Linear,
+    pub(crate) output: Linear,
     n_heads: usize,
 }
 
