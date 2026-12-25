@@ -10,3 +10,5 @@ name = "cli"
 path = "src/main.rs"
 
 [dependencies]
+data = { path = "../data" }
+train = { path = "../train" }

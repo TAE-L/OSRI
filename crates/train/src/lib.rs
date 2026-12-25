@@ -1,10 +1,10 @@
 //! OSRI `train` crate: the training loop. It must work without the interface.
 
 use burn::nn::loss::CrossEntropyLossConfig;
-use burn::optim::{GradientsParams, ModuleOptimizer};
+use burn::optim::{AdamWConfig, GradientsParams, ModuleOptimizer};
 use burn::tensor::{Device, Int, Tensor, TensorData};
 use data::Batch;
-use model::transformer::Transformer;
+use model::transformer::{Transformer, TransformerConfig};
 
 /// Name of this crate, used by the first smoke test.
 pub fn name() -> &'static str {
@@ -49,6 +49,66 @@ pub fn train_step(
     let value = loss.clone().into_scalar::<f32>();
     let grads = GradientsParams::from_grads(loss.backward(), &model);
     (optimizer.step(learning_rate, model, grads), value)
+}
+
+/// Settings for training on one fixed batch (the stage 1 overfit test).
+#[derive(Debug, Clone)]
+pub struct FixedBatchSettings {
+    pub steps: usize,
+    pub batch_size: usize,
+    pub seq_len: usize,
+    pub seed: u64,
+    pub learning_rate: f64,
+}
+
+impl Default for FixedBatchSettings {
+    fn default() -> Self {
+        Self {
+            steps: 300,
+            batch_size: 4,
+            seq_len: 32,
+            seed: 0,
+            learning_rate: 1e-3,
+        }
+    }
+}
+
+/// Train the tiny transformer on one fixed batch cut from `text`, calling `report(step, loss)`
+/// after every step (steps count from 1). Returns every loss. Stage B13.
+pub fn train_on_fixed_batch(
+    text: &[u8],
+    settings: &FixedBatchSettings,
+    mut report: impl FnMut(usize, f32),
+) -> Result<Vec<f32>, String> {
+    let config = TransformerConfig::tiny();
+    if settings.seq_len > config.max_len {
+        return Err(format!(
+            "seq_len {} is longer than the model's max_len {}",
+            settings.seq_len, config.max_len
+        ));
+    }
+    let batch = data::fixed_batch(text, settings.batch_size, settings.seq_len, settings.seed)
+        .ok_or("the text is too short for one batch of this size")?;
+    let device = model::cpu_device().autodiff();
+    device.seed(settings.seed);
+    let mut net = config.init(&device);
+    let mut optimizer = AdamWConfig::new().init();
+    let (inputs, targets) = batch_to_tensors(&batch, &device);
+
+    let mut losses = Vec::with_capacity(settings.steps);
+    for step in 1..=settings.steps {
+        let (updated, loss) = train_step(
+            net,
+            &mut optimizer,
+            inputs.clone(),
+            targets.clone(),
+            settings.learning_rate,
+        );
+        net = updated;
+        report(step, loss);
+        losses.push(loss);
+    }
+    Ok(losses)
 }
 
 #[cfg(test)]
@@ -99,7 +159,6 @@ mod tests {
 
     #[test]
     fn one_adamw_step_lowers_the_loss_on_the_same_batch() {
-        use burn::optim::AdamWConfig;
         let device = model::cpu_device().autodiff();
         device.seed(0);
         let net = TransformerConfig::tiny().init(&device);
@@ -111,5 +170,32 @@ mod tests {
         let after = next_byte_loss(net.forward(inputs), targets).into_scalar::<f32>();
         assert!(before.is_finite() && after.is_finite());
         assert!(after < before, "loss went from {before} to {after}");
+    }
+
+    #[test]
+    fn fixed_batch_loop_runs_the_requested_number_of_steps() {
+        let settings = FixedBatchSettings {
+            steps: 4,
+            ..FixedBatchSettings::default()
+        };
+        let mut seen = Vec::new();
+        let losses =
+            train_on_fixed_batch(TEXT, &settings, |step, loss| seen.push((step, loss))).unwrap();
+        assert_eq!(losses.len(), 4);
+        assert_eq!(
+            seen.iter().map(|(s, _)| *s).collect::<Vec<_>>(),
+            vec![1, 2, 3, 4]
+        );
+        assert!(losses.iter().all(|l| l.is_finite()));
+    }
+
+    #[test]
+    fn too_long_sequence_or_short_text_is_an_error() {
+        let long = FixedBatchSettings {
+            seq_len: 1000,
+            ..FixedBatchSettings::default()
+        };
+        assert!(train_on_fixed_batch(TEXT, &long, |_, _| {}).is_err());
+        assert!(train_on_fixed_batch(b"hi", &FixedBatchSettings::default(), |_, _| {}).is_err());
     }
 }
