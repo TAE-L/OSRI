@@ -1,7 +1,7 @@
 # OSRI work log
 
 Created: 2026-12-21 21:53 IST
-Last updated: 2026-12-25 11:15 IST
+Last updated: 2026-12-25 11:20 IST
 
 Newest entry at the bottom.
 
@@ -68,3 +68,4 @@ Newest entry at the bottom.
 ## W-006 · 2026-12-25 11:15 IST · AI agent interface planned (D-010)
 - Release build of the cli with real Burn code: 275 s, largest process 1530 MB (container, 2 cores). Re-measures A15.
 - User asked for AI tool-call access. Added plan.md section AI agent interface, tech row, sixth piece, screen 7, plan stage 12; stages.md groups II, JJ, KK (43 stages), rule 8, group L now needs II; decisions D-010; analysis A-013. Total 375.
+- 11:20 IST B14 done: overfit: loss 5.77 to 0.028 in 300 steps, below 0.05 at step 49 (release, container); test is #[ignore], run with tools/check.sh --slow; laptop run still pending

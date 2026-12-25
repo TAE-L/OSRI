@@ -1,7 +1,7 @@
 # Running OSRI on the Windows laptop
 
 Created: 2026-12-23 11:37 IST
-Last updated: 2026-12-23 11:37 IST
+Last updated: 2026-12-25 11:20 IST
 
 The zip of records holds documents only; there is nothing in it to run. The code is on GitHub: https://github.com/TAE-L/OSRI
 
@@ -19,6 +19,11 @@ Check free disk space first. The tools below take several GB, and the project's 
    If the repository is private, Git asks you to sign in to GitHub the first time.
 5. Expected output: `osri 0.1.0`. The first build downloads and compiles Burn, which takes a few minutes.
 6. Run the tests with `cargo test`.
+7. Run the first training test (stage B14). The loss should fall from about 5.8 to below 0.05:
+   ```
+   cargo run --release -p cli -- train --file samples/tiny.txt --steps 300
+   ```
+   The release build of Burn takes several minutes and about 1.5 GB of memory. Tell the agent the last line it prints.
 
 To reclaim disk space: `cargo clean`. To build on another drive: set `CARGO_TARGET_DIR` to a folder there.
 Do not copy a program built in the cloud to the laptop. The build uses `target-cpu=native`, so build on the machine that will run it.

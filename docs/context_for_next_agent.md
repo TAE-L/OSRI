@@ -1,7 +1,7 @@
 # Context for the next agent
 
 Created: 2026-12-21 21:53 IST
-Last updated: 2026-12-25 11:15 IST
+Last updated: 2026-12-25 11:20 IST
 
 Read this first, then stages.md, decisions.md and the latest worklog.md entries. All records are in the `docs/` folder. Give the user records as one zip, not many files (D-004).
 
@@ -19,8 +19,8 @@ OSRI (Openweight System for Research and Innovation): one app to pick data, set 
 
 ## Current state
 
-- Stage: group A finished except A01 and A04 (waiting on the user). 17 of 375 done.
-- Code: empty workspace with crates data, model, train, record, server and cli; Burn =0.22.1 pinned; `tools/check.sh` passes.
+- Stage: group A finished except A01 and A04 (waiting on the user). 31 of 375 done.
+- Code: empty workspace with crates data, model, train, record, server and cli; Burn =0.22.1 pinned; `tools/check.sh` passes (add `--slow` to also run the release-mode overfit test).
 - **Next action: B01** (group B, tiny trainer). A01 and A04 stay open until the user answers (see below).
 - Waiting on the user: the list of likely users (A01). D-002 and D-003 were accepted and applied on 2026-12-23 11:04 IST.
 
@@ -33,6 +33,8 @@ GitHub: https://github.com/TAE-L/OSRI (remote `origin`, branch `main`). First pu
 - **A01 (partly answered):** the problem statement is in analysis A-011. The user still has to give 3-5 likely users to interview.
 - **RAM on the laptop:** the number was missing from the user's paste. Ask once more if it matters (`(Get-CimInstance Win32_ComputerSystem).TotalPhysicalMemory`).
 - **A15 (laptop half), B14, and every stage that says Kaggle or GPU:** the user runs these. See analysis A-009.
+
+- **B14 on the laptop:** the overfit test passed in the container. The user should run step 7 of docs/setup_windows.md on the i3 and report the last line (plan stage 1 asks for the laptop too).
 
 ## Facts to remember
 
@@ -73,3 +75,6 @@ User said "yep start": D-009 accepted and applied (group HH added, total 332), a
 
 ### H-007 · 2026-12-25 11:15 IST
 B01 to B13 are done. B14 (overfit one batch) is in progress: the release build of the cli works (4 min 34 s, peak 1.53 GB, so analysis A-010 is updated by this entry). User asked for an AI interface; designed and added as D-010 (groups II, JJ, KK, total 375). Next: finish B14.
+
+### H-008 · 2026-12-25 11:20 IST
+B14 done in the container (loss 0.028 after 300 steps, below 0.05 at about step 50). Group B is complete except that the laptop run is pending (see Needs the user). Next: group C (Kaggle and GPU) needs the user to run things on Kaggle; the agent can prepare the files. Agent-side work that does not need Kaggle: group F (config and recording).

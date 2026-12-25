@@ -198,4 +198,25 @@ mod tests {
         assert!(train_on_fixed_batch(TEXT, &long, |_, _| {}).is_err());
         assert!(train_on_fixed_batch(b"hi", &FixedBatchSettings::default(), |_, _| {}).is_err());
     }
+
+    /// Stage B14, the plan's stage 1 pass test. Debug builds of Burn are far too slow for this, so
+    /// it only runs on request: `cargo test --release -p train -- --ignored`
+    /// (or `tools/check.sh --slow`).
+    #[test]
+    #[ignore = "slow in debug builds; run with --release -- --ignored"]
+    fn overfit_one_fixed_batch_reaches_loss_below_0_05() {
+        let text = std::fs::read(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../samples/tiny.txt"
+        ))
+        .unwrap();
+        let settings = FixedBatchSettings {
+            steps: 150,
+            ..FixedBatchSettings::default()
+        };
+        let losses = train_on_fixed_batch(&text, &settings, |_, _| {}).unwrap();
+        assert!(losses[0] > 5.0, "first loss {}", losses[0]);
+        let last = *losses.last().unwrap();
+        assert!(last < 0.05, "final loss {last}");
+    }
 }

@@ -1,9 +1,9 @@
 # OSRI stages
 
 Created: 2026-12-21 21:53 IST
-Last updated: 2026-12-25 11:15 IST
+Last updated: 2026-12-25 11:20 IST
 Source: plan.md (revised 2026-12-23 11:04 IST by D-002 and D-003; the original draft is plan_original.md). Plan stage numbers in group headings follow the revised plan: resume is now plan stage 3, so data is 4, baseline 5, dashboard 6, compare 7.
-Total: 375 stages in 37 groups. Done: 30.
+Total: 375 stages in 37 groups. Done: 31.
 
 ## Rules
 
@@ -73,7 +73,7 @@ Needs: A
 | B11 | Add cross-entropy loss | Untrained loss is near ln(256) = 5.55 | done 2026-12-24 09:18 IST (next_byte_loss: equal scores give exactly ln(256) within 1e-4; untrained tiny model loss within 0.6 of 5.545; check.sh exit 0) |
 | B12 | Add one AdamW step | Loss drops on the fixed batch | done 2026-12-24 09:19 IST (train_step with AdamW (lr 3e-3): loss falls on the same batch after one step; enabled burn feature optim (version still pinned =0.22.1); check.sh exit 0) |
 | B13 | Add `cli train` loop printing step, loss and time | Runs for the requested steps | done 2026-12-25 11:09 IST (cli train --file PATH --steps N prints step, loss, time; integration test runs the real program for 3 steps; samples/tiny.txt added (own text, 1143 bytes); check.sh exit 0) |
-| B14 | Overfit the one fixed batch | Loss below 0.05 | todo |
+| B14 | Overfit the one fixed batch | Loss below 0.05 | done 2026-12-25 11:20 IST (overfit: loss 5.77 to 0.028 in 300 steps, below 0.05 at step 49 (release, container); test is #[ignore], run with tools/check.sh --slow; laptop run still pending) |
 
 ## C. Kaggle and GPU (plan stage 1)
 

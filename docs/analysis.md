@@ -1,7 +1,7 @@
 # OSRI analysis
 
 Created: 2026-12-21 21:53 IST
-Last updated: 2026-12-25 11:15 IST
+Last updated: 2026-12-25 11:20 IST
 
 Append new entries at the bottom with date and time. Do not rewrite old ones; add a new entry that says it replaces them.
 Web facts below were looked up on 2026-12-21. Recheck them when you reach the stage that depends on them.
@@ -129,3 +129,11 @@ Note: an earlier commit, "docs: apply D-009 teaching layer (group HH, 331 stages
 **Facts checked:** a Rust crate named `rmcp` ("Rust SDK for Model Context Protocol", version 3.17.0, Apache-2.0, needs Rust 1.88) exists on crates.io. Whether it is the right choice is decided by stage JJ01, by testing it, not by assumption.
 
 **Counts:** 15 stages in II, 6 in JJ, 22 in KK. Total 375 in 37 groups. First version (A to M plus II) is 161 stages.
+
+## A-014 · 2026-12-25 11:20 IST · First overfit result and release build cost (container, 2 cores)
+- Overfit on one fixed batch (4 windows of 32 bytes from samples/tiny.txt, seed 0, AdamW lr 1e-3, 1,073,792 parameters): loss 5.77 at step 1, 2.33 at step 9, 0.051 at step 49, 0.035 at step 99, 0.028 at step 300. Passes the plan's 0.05 target at about step 50. Speed in release: about 33 ms per step (10.1 s for 300 steps).
+- The loss settles near 0.028, not 0. Likely causes: AdamW weight decay and the fixed learning rate. Not investigated; it does not affect the pass test.
+- Release build of the cli with real Burn code (fat LTO, one codegen unit): 275 s, largest process 1530 MB. Fits 8 GB. This re-measures A15. The laptop figure is still unknown.
+- Debug builds of Burn are slow, so long tests are marked `#[ignore]` and run with `tools/check.sh --slow` (release mode).
+- Default integer tensors on the flex backend are not i64: reading ids needs `try_into_vec_as::<i64>()`.
+- Seeded model init: `device.seed(n)` makes the initial weights repeatable.
