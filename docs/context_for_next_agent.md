@@ -1,7 +1,7 @@
 # Context for the next agent
 
 Created: 2026-12-21 21:53 IST
-Last updated: 2026-12-25 11:20 IST
+Last updated: 2026-12-25 11:21 IST
 
 Read this first, then stages.md, decisions.md and the latest worklog.md entries. All records are in the `docs/` folder. Give the user records as one zip, not many files (D-004).
 
@@ -23,6 +23,10 @@ OSRI (Openweight System for Research and Innovation): one app to pick data, set 
 - Code: empty workspace with crates data, model, train, record, server and cli; Burn =0.22.1 pinned; `tools/check.sh` passes (add `--slow` to also run the release-mode overfit test).
 - **Next action: B01** (group B, tiny trainer). A01 and A04 stay open until the user answers (see below).
 - Waiting on the user: the list of likely users (A01). D-002 and D-003 were accepted and applied on 2026-12-23 11:04 IST.
+
+## Progress
+
+`python3 tools/progress.py` prints progress bars per group, overall, and for the first product version (groups A to M and II). `python3 tools/progress.py B` shows one group.
 
 ## Where the code lives
 

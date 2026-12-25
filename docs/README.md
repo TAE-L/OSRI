@@ -1,7 +1,7 @@
 # OSRI project records (folder: docs/)
 
 Created: 2026-12-21 21:53 IST
-Last updated: 2026-12-25 11:15 IST
+Last updated: 2026-12-25 11:21 IST
 
 | File | What it holds | Created |
 | --- | --- | --- |
@@ -16,3 +16,5 @@ Last updated: 2026-12-25 11:15 IST
 | README.md | This index | 2026-12-21 21:53 IST |
 
 Times are India Standard Time.
+
+Tools (in the repository, folder `tools/`): `stage.py` updates a stage's status; `progress.py` shows progress bars; `check.sh` runs format, lint and tests.
