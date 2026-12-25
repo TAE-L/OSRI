@@ -1,7 +1,7 @@
 # OSRI work log
 
 Created: 2026-12-21 21:53 IST
-Last updated: 2026-12-25 11:09 IST
+Last updated: 2026-12-25 11:15 IST
 
 Newest entry at the bottom.
 
@@ -64,3 +64,7 @@ Newest entry at the bottom.
 - 09:18 IST B11 done: next_byte_loss: equal scores give exactly ln(256) within 1e-4; untrained tiny model loss within 0.6 of 5.545; check.sh exit 0
 - 09:19 IST B12 done: train_step with AdamW (lr 3e-3): loss falls on the same batch after one step; enabled burn feature optim (version still pinned =0.22.1); check.sh exit 0
 - 11:09 IST B13 done: cli train --file PATH --steps N prints step, loss, time; integration test runs the real program for 3 steps; samples/tiny.txt added (own text, 1143 bytes); check.sh exit 0
+
+## W-006 · 2026-12-25 11:15 IST · AI agent interface planned (D-010)
+- Release build of the cli with real Burn code: 275 s, largest process 1530 MB (container, 2 cores). Re-measures A15.
+- User asked for AI tool-call access. Added plan.md section AI agent interface, tech row, sixth piece, screen 7, plan stage 12; stages.md groups II, JJ, KK (43 stages), rule 8, group L now needs II; decisions D-010; analysis A-013. Total 375.

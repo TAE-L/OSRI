@@ -1,7 +1,7 @@
 # OSRI analysis
 
 Created: 2026-12-21 21:53 IST
-Last updated: 2026-12-24 09:13 IST
+Last updated: 2026-12-25 11:15 IST
 
 Append new entries at the bottom with date and time. Do not rewrite old ones; add a new entry that says it replaces them.
 Web facts below were looked up on 2026-12-21. Recheck them when you reach the stage that depends on them.
@@ -58,7 +58,7 @@ Known from the user outside the plan: ASUS notebook, i3 11th gen, 8 GB RAM, 256 
 
 ## A-006 · 2026-12-21 21:53 IST · Scope
 
-332 stages. Groups A to M are the first product version (146 stages). Build those before looking at the rest. No time estimate is given: it depends on hours per week, which is not known yet.
+375 stages. Groups A to M plus II are the first product version (161 stages). Build those before looking at the rest. No time estimate is given: it depends on hours per week, which is not known yet.
 The pass tests written in stages.md beyond those in the plan are proposals and can be tightened.
 
 ## A-007 · 2026-12-23 10:59 IST · Correction: bf16 had no stage
@@ -109,3 +109,23 @@ Still missing for A01: the list of 3-5 likely users to interview.
 ## A-012 · 2026-12-24 09:13 IST · D-009 applied: teaching layer
 The user accepted D-009. Added plan.md section "Teaching layer" and a goal sentence taken from the user's purpose statement. Added group HH (11 stages) to stages.md. Total is now 332 in 34 groups (A-006 updated). Groups A to M are still 146 stages and are still the first product version. From HH02 on, every new setting or warning must ship with its explanation entry.
 Note: an earlier commit, "docs: apply D-009 teaching layer (group HH, 331 stages)", was made by mistake with only plan.md and stages.md changed, and its message and the Total line in stages.md said 331. The correct total is 332. Fixed in the following commit.
+
+## A-013 · 2026-12-25 11:15 IST · AI agent interface: why this design (D-010)
+**Request (user, 2026-12-25):** let AI use the system through tool calls so it need not use the GUI; plan how it works and update the plan or stages.
+
+**Choice:** write each action and question once, as a typed operation in a `control` crate. Browser, command line and MCP are thin front ends over it. Rejected: (a) an MCP server only, which leaves agents without MCP unserved and the GUI as a second code path; (b) screen-scraping or driving the browser, which is slow and fragile; (c) letting an agent run arbitrary shell commands, which cannot be budgeted or audited.
+
+**Why it fits the plan:** the plan already requires the trainer to work without the interface, and the recorder to hold everything. The control layer sits between them and every client. It also makes the GUI easier to test, because the screen's actions become ordinary function calls.
+
+**Build order:** group II (read-only core) comes before the dashboard group L, so the server is built on it from the start. Doing it later would mean rewriting the server. Groups JJ (command line JSON and MCP) and KK (actions and guardrails) come after the first product version needs are met.
+
+**Risks and how the stages answer them:**
+- An agent can burn the weekly Kaggle GPU quota or the laptop's time: budgets are required to start a run (KK02, KK03, KK14).
+- An agent can fool itself or the user about what helped: verdict rules and the 3-seed requirement (KK09 to KK11).
+- Text in datasets or model outputs can carry instructions aimed at the agent (prompt injection): results mark such text as untrusted (II02), the agent guide says to treat it as data (JJ06), and the safety review tests it (KK22).
+- File access and permissions: folder rule and permission levels (II06, II07), reviewed at KK22.
+- Kaggle cannot be driven remotely, so for GPU runs the agent prepares an export and imports the result (KK15). Remote control of a notebook is not planned.
+
+**Facts checked:** a Rust crate named `rmcp` ("Rust SDK for Model Context Protocol", version 3.17.0, Apache-2.0, needs Rust 1.88) exists on crates.io. Whether it is the right choice is decided by stage JJ01, by testing it, not by assumption.
+
+**Counts:** 15 stages in II, 6 in JJ, 22 in KK. Total 375 in 37 groups. First version (A to M plus II) is 161 stages.

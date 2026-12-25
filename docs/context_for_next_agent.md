@@ -1,7 +1,7 @@
 # Context for the next agent
 
 Created: 2026-12-21 21:53 IST
-Last updated: 2026-12-24 09:13 IST
+Last updated: 2026-12-25 11:15 IST
 
 Read this first, then stages.md, decisions.md and the latest worklog.md entries. All records are in the `docs/` folder. Give the user records as one zip, not many files (D-004).
 
@@ -19,7 +19,7 @@ OSRI (Openweight System for Research and Innovation): one app to pick data, set 
 
 ## Current state
 
-- Stage: group A finished except A01 and A04 (waiting on the user). 17 of 332 done.
+- Stage: group A finished except A01 and A04 (waiting on the user). 17 of 375 done.
 - Code: empty workspace with crates data, model, train, record, server and cli; Burn =0.22.1 pinned; `tools/check.sh` passes.
 - **Next action: B01** (group B, tiny trainer). A01 and A04 stay open until the user answers (see below).
 - Waiting on the user: the list of likely users (A01). D-002 and D-003 were accepted and applied on 2026-12-23 11:04 IST.
@@ -40,6 +40,7 @@ GitHub: https://github.com/TAE-L/OSRI (remote `origin`, branch `main`). First pu
 - Burn has no automatic mixed precision as far as checked (analysis A-002).
 - burn-tch is deprecated; benchmark tch-rs directly.
 - Use the Device API of Burn 0.22; do not copy older examples.
+- AI agent interface (D-010): groups II, JJ, KK. Rule: from group II on, every action or question is an operation in the `control` crate first; browser, JSON command line and MCP only call it. Group L (dashboard) needs group II.
 - Teaching layer (D-009, group HH) is in the plan. From HH02 on, a new setting or warning is not finished without its explanation entry.
 - Plan stage order changed on 2026-12-23 11:04 IST: 3 Resume, 4 Data, 5 Baseline, 6 Dashboard, 7 Compare. First version = plan stages 1 to 7 = stages.md groups A to M.
 
@@ -69,3 +70,6 @@ User supplied the purpose statement (A01, partly) and laptop facts (A04 done). N
 
 ### H-006 · 2026-12-24 09:13 IST
 User said "yep start": D-009 accepted and applied (group HH added, total 332), and group B started. Next: see the latest worklog entry.
+
+### H-007 · 2026-12-25 11:15 IST
+B01 to B13 are done. B14 (overfit one batch) is in progress: the release build of the cli works (4 min 34 s, peak 1.53 GB, so analysis A-010 is updated by this entry). User asked for an AI interface; designed and added as D-010 (groups II, JJ, KK, total 375). Next: finish B14.

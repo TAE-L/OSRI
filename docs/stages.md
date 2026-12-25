@@ -1,9 +1,9 @@
 # OSRI stages
 
 Created: 2026-12-21 21:53 IST
-Last updated: 2026-12-25 11:09 IST
+Last updated: 2026-12-25 11:15 IST
 Source: plan.md (revised 2026-12-23 11:04 IST by D-002 and D-003; the original draft is plan_original.md). Plan stage numbers in group headings follow the revised plan: resume is now plan stage 3, so data is 4, baseline 5, dashboard 6, compare 7.
-Total: 332 stages in 34 groups. Done: 30.
+Total: 375 stages in 37 groups. Done: 30.
 
 ## Rules
 
@@ -14,6 +14,7 @@ Total: 332 stages in 34 groups. Done: 30.
 5. In **Status** write `todo`, `doing`, `done YYYY-MM-DD HH:MM IST` or `blocked YYYY-MM-DD HH:MM IST`. Add a worklog.md entry each time.
 6. A stage that proves too big is split (B07a, B07b). Never renumber or reuse an ID.
 7. When a stage fails: go back to the last passing commit; shrink to one batch, one layer, fixed seed; check shapes, input/target alignment, gradients, learning rate; change one thing and record it.
+8. From group II on, every new action or question a person can make is an operation in the `control` crate first. The browser, the command line JSON mode and MCP only call it (D-010).
 
 ## Milestones
 
@@ -23,7 +24,7 @@ Total: 332 stages in 34 groups. Done: 30.
 | M2 Same on GPU, engine chosen | group D | Kaggle runs, benchmark done |
 | M3 Repeatable, resumable runs | group G | Records and resume |
 | M4 Baseline fixed | group K | Target loss and GPU hours |
-| M5 **First product version** | group M | Text-only studio that shows if a change helped and what it cost |
+| M5 **First product version** | groups M and II | Text-only studio that shows if a change helped and what it cost |
 
 10x experiments start after M5. Groups after M can be reordered if their **Needs** are met.
 
@@ -230,9 +231,33 @@ Needs: I, J
 | K08 | Set the target validation loss and GPU hours to reach it | Numbers and seed spread recorded | todo |
 | K09 | Add the final-test lock | Test set cannot be read during training | todo |
 
+## II. Control API core, read-only (D-010)
+
+Needs: G, J (events). Group L needs this group: every server endpoint calls the `control` crate.
+
+| ID | Do | Passes when | Status |
+| --- | --- | --- | --- |
+| II01 | Create crate `control` with the operation interface: name, description, typed JSON input and output, level (read, write, spend) | One example operation, `version`, runs through it | todo |
+| II02 | Define the standard result and error format: ok or error, stable error codes, a message, a hint on what to try, and a flag marking text that came from datasets or models | Every error kind has a test; errors never panic | todo |
+| II03 | Generate a JSON schema for every operation's input and output | `cli schema` prints all schemas; a test fails if an operation has none | todo |
+| II04 | Add the actor to every call: person, ai:NAME or script | The actor appears in the record of a test call | todo |
+| II05 | Add the audit log: time, actor, operation, inputs and result status for every call, kept in SQLite | Log rows match a scripted sequence of 5 calls | todo |
+| II06 | Add permission levels (read, write, spend) per session; default is read-only | A read-only session is refused a write operation with a clear code | todo |
+| II07 | Add the folder rule: file paths only inside the project folders | `../` and absolute paths outside the project are refused | todo |
+| II08 | Operation `list_settings`: every setting with options, default and change kind (Live, Restart, Surgery, New) | Output matches the settings tables in plan.md (checked-in list compared by a test) | todo |
+| II09 | Operation `validate_config`: returns every problem at once | A bad config lists each problem with its field | todo |
+| II10 | Operations `list_runs` and `get_run` (config, status, data fingerprint) | Results match SQLite | todo |
+| II11 | Operation `get_metrics`: series name, step range, at most N points | Values match the run files | todo |
+| II12 | Operation `get_events`: warnings, setting changes with steps, checkpoints | Order and steps match the log | todo |
+| II13 | Operations `list_corpora` and `describe_corpus` | Results match the data cards | todo |
+| II14 | Add `cli call OPERATION --json INPUT` that prints the standard result as JSON | Same output as calling the operation directly | todo |
+| II15 | Add `cli tools` that lists operations with descriptions and schemas | Lists every operation | todo |
+
 ## L. Server and dashboard (plan stage 6)
 
-Needs: K
+Needs: K, II
+
+Every endpoint added here calls the `control` crate. Nothing is implemented only in the server (D-010).
 
 | ID | Do | Passes when | Status |
 | --- | --- | --- | --- |
@@ -265,6 +290,48 @@ Needs: L
 | M09 | Warn when data fingerprint, tokenizer or hardware differ | Warning appears | todo |
 | M10 | Group seeds and show the spread | 3 baseline seeds shown as one group | todo |
 | M11 | Run one full experiment: change one setting, 3 seeds, decide | Written result in analysis.md | todo |
+
+## JJ. AI connection: JSON command line and MCP (D-010)
+
+Needs: II
+
+| ID | Do | Passes when | Status |
+| --- | --- | --- | --- |
+| JJ01 | Pick the MCP route: test the Rust MCP SDK `rmcp` against a small hand-written JSON-RPC server on the same operation; record the choice | Entry in decisions.md with the test result | todo |
+| JJ02 | Create crate `mcp`: a server over stdio that exposes every operation as a tool | A scripted client lists the tools and calls `version` | todo |
+| JJ03 | Map the standard errors to MCP tool errors a model can read | Bad input gives a readable error, not a crash | todo |
+| JJ04 | Add `cli mcp` to start the server, and document the one-line setup for an AI client | The documented line starts a working server | todo |
+| JJ05 | Connect a real AI client: it lists runs and reads metrics through MCP | Transcript saved in docs/ (needs an AI client; the user or the agent connects it) | todo |
+| JJ06 | Write docs/agent_guide.md: the tools, the safe order of calls, untrusted text, budgets | A new agent following it can answer "which run was best?" | todo |
+
+## KK. Agent actions and guardrails (D-010)
+
+Needs: JJ, L, M. Also: KK01 needs Q; KK12 needs N; KK13 needs HH02; KK19 needs H; KK20 needs R.
+
+| ID | Do | Passes when | Status |
+| --- | --- | --- | --- |
+| KK01 | Operation `estimate_cost`: parameters, memory, FLOPs per step, time per step on a named device | Parameter count equals the built model's | todo |
+| KK02 | Operation `start_run` (config, GPU-hour budget, seed): returns the run ID at once and runs in the background | Status is visible through `get_run` while it runs | todo |
+| KK03 | Refuse `start_run` without a budget or above the session's spending limit | Both refusals are tested | todo |
+| KK04 | Operations `stop_run`, `pause_run`, `resume_run` | State changes are logged with the actor | todo |
+| KK05 | Operation `set_live` for Live settings only, logged with the step and the actor | An AI's learning rate change shows in the log at the right step with actor ai | todo |
+| KK06 | Refuse `set_live` for Restart, Surgery and New settings and name the operation to use instead | Error names the right path | todo |
+| KK07 | Operations `checkpoint_now` and `list_checkpoints` | Files exist and match the list | todo |
+| KK08 | Operation `compare_runs`: differing settings, curve summary, time to target | Numbers match the Compare screen | todo |
+| KK09 | Verdict rule: "cause unknown" when more than one setting differs; "no clear gain" when the gain is within the seed spread | Both cases are tested | todo |
+| KK10 | Operation `propose_experiment` (hypothesis text, one changed setting, baseline, seeds) | Rejects two changed settings and fewer than 3 seeds | todo |
+| KK11 | Operation `run_experiment`: schedules all seeds inside the budget and returns one result with a verdict | A toy experiment on the tiny model returns a verdict | todo |
+| KK12 | Operation `generate` (checkpoint, prompt, sampling settings) with a cap on new tokens | Output repeats with the same seed | todo |
+| KK13 | Operation `explain` (setting or warning) returning the teaching-layer text | Same text as the browser shows | todo |
+| KK14 | Operation `budget_status` and enforcement of the weekly compute budget | A start over budget is refused | todo |
+| KK15 | Operations `export_run` and `import_run` for moving runs to and from Kaggle | Round trip gives an identical run | todo |
+| KK16 | Rate limit and call-size limit per session | Excess calls get a clear retry error | todo |
+| KK17 | Operation `wait_for_event` with a timeout, so an agent need not poll | Returns when a forced warning happens | todo |
+| KK18 | Dry-run flag on every write and spend operation | A test shows no state change in a dry run | todo |
+| KK19 | Operations `add_corpus` and `build_shards`, licence required | A missing licence is refused | todo |
+| KK20 | Operation `branch_run` (surgery spec) | Parent run is untouched | todo |
+| KK21 | Agent activity screen: the audit log in the browser (actor, operation, time, result) | Rows match the audit log | todo |
+| KK22 | Safety review: list what an agent can and cannot do, then try on purpose to break the folder rule, the budget and the permissions | Report in analysis.md; every attempt is refused | todo |
 
 ## HH. Teaching layer (D-009)
 

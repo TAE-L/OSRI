@@ -1,9 +1,9 @@
-<!-- Working copy of the plan. Created: 2026-12-21 21:53 IST. Last updated: 2026-12-24 09:12 IST
-Started identical to OSRI-full-plan.md (kept as plan_original.md). Changed on 2026-12-23 11:04 IST by D-002 and D-003, and on 2026-12-24 09:12 IST by D-009. Change it only after a decision is recorded in decisions.md. -->
+<!-- Working copy of the plan. Created: 2026-12-21 21:53 IST. Last updated: 2026-12-25 11:15 IST
+Started identical to OSRI-full-plan.md (kept as plan_original.md). Changed on 2026-12-23 11:04 IST by D-002 and D-003, and on 2026-12-24 09:12 IST by D-009, and on 2026-12-25 11:15 IST by D-010. Change it only after a decision is recorded in decisions.md. -->
 
 # OSRI: Openweight System for Research and Innovation
 
-Draft plan · December 21, 2026 · Revised 2026-12-24 09:12 IST (decisions D-002, D-003, D-009; original in plan_original.md)
+Draft plan · December 21, 2026 · Revised 2026-12-24 09:12 IST (decisions D-002, D-003, D-009, D-010; original in plan_original.md)
 
 ## Goal
 
@@ -28,6 +28,7 @@ This is a product, not only a learning project. We prove every part at small sca
 | Data | Pre-tokenised memory-mapped shards, background prefetch | The GPU doesn’t wait for data |
 | Metrics | Binary messages on a separate thread | Logging doesn’t block training |
 | Server and interface | axum, WebSockets, uPlot | Very low overhead |
+| AI access | One `control` crate of typed operations; command line JSON mode; MCP server over stdio | AI agents use the same operations as the screen, with no screen needed |
 | Records | SQLite for runs, binary files for tensors, safetensors for weights | Fast writes and loads |
 | Profiling | perf or flamegraph, Nsight Systems, criterion | Find the real bottleneck |
 
@@ -44,13 +45,14 @@ In Rust you will write some things that Python libraries give free, such as part
 
 ## Architecture
 
-Five pieces, kept separate:
+Six pieces, kept separate:
 
 1. **Corpus manager** turns folders of files into training shards.
 2. **Model builder** turns a config into a network.
 3. **Trainer** runs the loop and emits events.
 4. **Recorder** saves metrics, checkpoints and configs.
-5. **Interface** reads from the recorder and sends commands to the trainer.
+5. **Control API** turns every question and every action into one typed operation, with permissions, budgets and an audit log. It reads from the recorder and sends commands to the trainer.
+6. **Interface** is a client of the control API, like the command line and AI agents.
 
 The trainer must work from the command line without the interface. That way the same code runs on Kaggle.
 
@@ -280,12 +282,47 @@ Every change is logged with its step number. Otherwise you can’t explain the c
 4. **Inside the network:** gradient size per layer, weight histograms, activation heatmaps, attention maps, dead neurons and expert usage.
 5. **Compare:** two or more runs side by side.
 6. **Playground:** prompt a checkpoint.
+7. **Agent activity:** who (a person or an AI) did what, when, and with what result.
 
 Refresh the heavy visuals every few hundred steps. Drawing every neuron at every step would slow training badly.
 
 ## Teaching layer
 
 Every setting and every warning comes with a plain-language explanation: what it does, what goes wrong if it is too high or too low, and how to see its effect in the app. When a run breaks, the app shows the chain of events behind it: warnings, setting changes with their step numbers, and checkpoints. Each model family and each network view gets a short "how it works" page. A new setting or warning is not finished until its explanation exists.
+
+## AI agent interface
+
+The goal: an AI can do everything a person does in the app, without the screen. It can look at data and runs, set up and start a budgeted run, watch it, change the settings that are allowed to change, compare runs and read an honest verdict.
+
+**How it works.** Every action and question is written once as a typed operation in a `control` crate. An operation has a name, a description, JSON schemas for input and output, and a level: read, write or spend. Three thin front ends call the same operations:
+
+- the browser interface (HTTP and WebSocket);
+- the command line, `cli call <operation> --json ...`, with JSON out, for any agent that has a shell;
+- an MCP server over stdio, `cli mcp`, so AI clients that speak the Model Context Protocol see every operation as a tool.
+
+Nothing is built only for the screen. If a person can do it, an agent can, and the other way round.
+
+**Tools.**
+
+- Read: list_settings, validate_config, estimate_cost, list_corpora, describe_corpus, list_runs, get_run, get_metrics, get_events, compare_runs, explain, budget_status, generate.
+- Write: add_corpus, build_shards, checkpoint_now, set_live (Live settings only), pause_run, resume_run, stop_run, branch_run, export_run, import_run.
+- Spend: start_run, run_experiment. These need a GPU-hour budget.
+
+**Guardrails.**
+
+1. Each session has a permission level (read, write or spend) and a spending limit. The default is read-only.
+2. Every call is logged with time, actor (person, AI name or script), operation, inputs and result. Setting changes keep their step numbers and now also record the actor.
+3. No run starts without a GPU-hour budget, and the weekly compute budget is enforced.
+4. Files can be reached only inside the project folders. There is no shell and no arbitrary code.
+5. Every write and spend operation has a dry run that says what would happen.
+6. Each session has rate and size limits.
+7. Experiments stay honest: `propose_experiment` accepts one changed setting, a baseline and at least 3 seeds. The verdict says "cause unknown" if several settings differ and "no clear gain" if the gain is within the seed spread. An agent cannot talk the studio into crediting a cause.
+8. Text that came from datasets or models is marked untrusted in results, because it can contain instructions aimed at the agent. Agents must treat it as data.
+9. Errors have stable codes and a hint on what to try next, so an agent can recover on its own.
+
+**A typical agent session.** list_settings, validate_config, estimate_cost, start_run with a budget, wait_for_event or get_metrics, set_live or stop_run, compare_runs, explain, report. Long jobs use wait_for_event so the agent does not poll.
+
+**Limits.** Kaggle cannot be driven remotely. The agent prepares a config and an exported run, the user runs it on Kaggle, and the agent imports the result. Runs on a machine that hosts the control API can be started by the agent directly.
 
 ## Corpus selector
 
@@ -417,7 +454,7 @@ Rust stays for the data tools, server, records and first engine. Before scaling 
 ## Product requirements
 
 - **Users:** interview a few likely users early and name the one problem we solve better than existing tools.
-- **Security:** logins, per-user projects, no exposed training server, checked uploads.
+- **Security:** logins, per-user projects, no exposed training server, checked uploads, and AI sessions that get the least access they need, with budgets and an audit log.
 - **Reliability:** backups, error reports, automatic restart.
 - **Legal:** data and model licences, privacy, a way to delete a person’s data.
 - **Release:** installer, documentation, versioned configs and upgrade tests.
@@ -444,12 +481,13 @@ The command you’re building toward is `cargo run --release -p cli -- train con
 | 3. Resume on Kaggle | Stop a run midway, export it and continue it. | Its curve matches an unbroken run closely |
 | 4. Data | Read two folders, clean, split, tokenise into shards and fingerprint them. | Samples match the chosen mix within 2 points |
 | 5. Baseline | Train on TinyStories. Repeat with 3 seeds. | You have a target loss and the time to reach it |
-| 6. Dashboard | Stream loss and speed to the browser. Add pause, resume and learning rate control. | A rate change appears in the log at the right step |
+| 6. Dashboard | Stream loss and speed to the browser. Add pause, resume and learning rate control. Build it on the control API (stages.md groups II and L). | A rate change appears in the log at the right step |
 | 7. Compare | Show setting differences, curves and time to target. | Two runs compare correctly on the same data |
 | 8. Architectures | Add the Builder screen, then Mamba, then custom blocks. | Each memorises one batch |
 | 9. Network views | Add gradient, weight and activation views. | Values match the saved numbers |
 | 10. MoE | Add the router and experts. | All experts are used; compared against dense |
 | 11. Media | Add images, then audio, then video. | Each learns a tiny example |
+| 12. AI interface | Add the MCP server and the agent tools on top of the control API (stages.md groups JJ and KK). | An AI client lists runs, starts a budgeted run, watches it and reads a verdict without the screen |
 
 ### When a stage fails
 

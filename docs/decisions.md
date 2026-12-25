@@ -1,7 +1,7 @@
 # OSRI decisions and plan changes
 
 Created: 2026-12-21 21:53 IST
-Last updated: 2026-12-24 09:13 IST
+Last updated: 2026-12-25 11:15 IST
 
 Status: `proposed` (waiting for the user), `accepted`, `rejected`.
 
@@ -22,3 +22,5 @@ Status: `proposed` (waiting for the user), `accepted`, `rejected`.
 | D-007 | 2026-12-23 11:08 IST | Change the pass test of A07 from `cargo build` to `cargo metadata --no-deps` | Tested: cargo build fails on a workspace with no members, by design | accepted (agent, small fix) | stages.md |
 | D-008 | 2026-12-23 11:27 IST | The code and docs live on GitHub at https://github.com/TAE-L/OSRI (remote `origin`, branch `main`). The agent pushes when needed, at least after each finished group | User's instruction ("push it to this repo when u need") | accepted | context_for_next_agent.md |
 | D-009 | 2026-12-23 11:37 IST | Add a teaching layer: plain-language explanation for every setting and every warning, shown in the app, with its own stages | User's purpose statement: teach in depth how things work and why they break (analysis A-011) | accepted 2026-12-24 09:13 IST (user: "yep start"). Applied: plan.md Goal paragraph and Teaching layer section; stages.md group HH with 11 stages | plan.md, stages.md, analysis.md, context_for_next_agent.md |
+| D-010 | 2026-12-25 11:15 IST | Add an AI agent interface: one `control` crate of typed operations, with three front ends (browser, JSON command line, MCP server). Guardrails: permission levels, budgets, folder rule, dry run, audit log with actor, honest-experiment verdicts, untrusted-text marking. New groups II, JJ, KK (43 stages); group L now needs II | User asked for AI to use the system through tool calls instead of the GUI, and left the plan-or-stages choice to the agent ("its your call") | accepted (agent, by the user's delegation; the user can veto) | plan.md, stages.md, analysis.md, context_for_next_agent.md |
+
